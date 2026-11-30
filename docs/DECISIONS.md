@@ -39,3 +39,14 @@ The last committed versions compile against the exact source but do not patch a
 vanilla workload to reduce it. Inventory snapshots traverse and allocate,
 effect dedupe can alter visual cadence, and helper module counters add frame
 work. Their benefit is unproven, so the existing worktree deletions are kept.
+
+## 2026-11-30 — Keep runtime launch blocked without a compatible Diag server
+
+The test skill allows unmanaged launch only with explicit user authorization,
+and says not to launch DayZDiag from the agent shell. No managed DayZ MCP tool
+is exposed. The installed server tree contains only the retail server binary
+and its personal config sets `verifySignatures=0` and `BattlEye=0`; neither is
+acceptable for FluxLab. Prepared an isolated lab plan instead, retaining
+signature verification and BattlEye. Do not claim any runtime or benchmark
+result until a matching Diag server is available and a user or managed launcher
+starts the run.

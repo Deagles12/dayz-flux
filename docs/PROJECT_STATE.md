@@ -25,6 +25,45 @@ Updated: 2026-11-30
 - `ui.notification_cache`, `ui.handspreview_cache`, and `hud.heatbuffer_cache` use opt-in feature flags and vanilla `super` fallback. Unknown features default off; `EnabledFeatures` opts in. HandsPreview preserves the vanilla console mouse/keyboard condition.
 - The three patches compile and pack. They are **COMPILED, runtime NOT_RUN**, not accepted and not VERIFIED.
 - No DayZ/DayZDiag client or server was launched. No A/B run, EnProfiler capture, PresentMon CSV, FPS/frametime/memory/VRAM capture, method timing/call count, or stutter statistic exists. Repeats per arm: 0. Do not infer a gain.
+- Phase 4 prepared a `FluxLab/` harness: separate client/server profiles, signature-verified local config (`verifySignatures=2`, `BattlEye=1`), cleanup guard, and A/B/C plan. The installed server mission was inspected and found to contain custom mod code/folders, so it is not vanilla and must not be used. Preparation now requires a clean independently verified mission and matching Diag server; script was syntax-checked but not run.
+- Runtime remains **BLOCKED**: no DayZ MCP launcher is exposed; installed `DayZServer` has only `DayZServer_x64.exe` and a personal server configuration with signatures and BattlEye disabled. A retail server is not a valid substitute for the Diag client. No client/server launch was attempted.
+- PresentMon 2.6.0 CLI supports process-name targeting, CSV output and timed capture; the tool exists locally, but its live capture and overhead have not been measured. EnProfiler is available in-game only; no method timing/call counts were captured.
+- Heat-buffer cache remains the first candidate by theoretical frequency only. Vanilla is called by the client HUD only while active; the cache trades a small fixed set of widget-tree searches for array indexing/null checks. Benefit and runtime correctness are unmeasured. Hands-preview is inventory-UI-bound; notification lookup is only on fading widgets. No optimization is accepted.
+- `FluxLab` currently has no generator add-on. The 0/25/50/100/250/500 inventory/object stress scenarios are **NOT_RUN** pending safe runtime and API validation.
+
+## Phase 4 preparation (2026-11-30)
+
+- Added `FluxLab/` with profile setup, a server config retaining
+  `verifySignatures=2` and `BattlEye=1`, a bounded cleanup script, and an A/B/C
+  benchmark protocol. Inspection of the installed server mission found custom
+  code and mod folders. An earlier local copy without persistence data is still
+  not vanilla; it is excluded from the clean publish branch. Preparation now
+  fails closed unless a clean mission and matching Diag server are present.
+  Key generation/signing remains deferred until compatible runtime, clean
+  mission, and fresh experimental PBOs exist.
+- Confirmed PresentMon 2.6.0 is Intel-signed (SHA-256
+  `B2A706BC6AD475749E3B7E3409263AA1E6906D45BDCF993F6DBC0F660188F1AF`); CLI
+  exposes process-name targeting, timed capture, and CSV output. Live capture,
+  measurement overhead, and hardware sampling remain NOT_RUN.
+- The three UI override bodies were compared to the exact extracted 1.30.164.423
+  vanilla methods. Static path facts: heat buffer is called by active client HUD;
+  hands preview is inventory UI only; notifications perform lookups only for
+  fading widgets. No runtime counts/durations were established. Candidate remains
+  `hud.heatbuffer_cache` by theoretical cadence only, with no accepted patch.
+- Runtime is BLOCKED because there is no managed DayZ MCP tool and no
+  `DayZDiag_x64.exe` under the installed server directory. The retail dedicated
+  server cannot substitute for the Diag pair. The existing server cfg explicitly
+  disables signature verification and BattlEye; FluxLab will not use it. No
+  DayZ process was launched and no game files were edited.
+- Verification this turn: Python unit suite `44 passed`; exact-source
+  `flux validate` Flux_Core PASS / Flux_UI PASS; `flux doctor --json` PASS;
+  FluxLab PowerShell syntax PASS; `git diff --check` PASS (only line-ending
+  warnings in pre-existing modified files). No PBO was rebuilt or signed this
+  turn, no FluxLab copy/key was generated, no runtime benchmark was run, and no
+  optimization is VERIFIED.
+- No task commit created in the original checkout: it contains a pre-existing
+  broad local commit with unrelated deletions and copied mission files. A clean
+  publish branch is being prepared separately from `origin/master`.
 - Experimental PBO directory: `build/@Flux-Experimental`. Its sample profile has every feature disabled. Runtime installation and loading remain untested.
 
 ## Worktree ownership
