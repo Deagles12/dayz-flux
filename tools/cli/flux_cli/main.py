@@ -72,6 +72,11 @@ def _vanilla_root() -> Path:
     env = os.environ.get("DAYZ_VANILLA_ROOT")
     if env and Path(env).is_dir():
         return Path(env)
+    # Prefer the installed-build extraction when available. P:\scripts is a
+    # WorkDrive snapshot and may be older than the game selected by --game-root.
+    exact = REPO / "build" / "vanilla-1.30.164423" / "scripts"
+    if exact.is_dir():
+        return exact
     return DEFAULT_VANILLA
 
 
