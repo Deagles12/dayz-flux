@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-30",
+  "workdrive": "E:\\codex\\dayz-development\\project-drive",
+  "p_drive": "P:",
+  "vanilla_scripts": "P:\\scripts",
+  "vanilla_file_count": 3056,
+  "venv_python": "3.11.9",
+  "pytest": "9.2.0",
+  "unit_tests": "40 passed",
+  "addon_validation": [
+    {
+      "addon": "Flux_Core",
+      "status": "PASS",
+      "mode": "individual",
+      "basis": "P:\\scripts"
+    },
+    {
+      "addon": "Flux_UI",
+      "status": "PASS",
+      "external_scripts": "Flux_Core",
+      "basis": "P:\\scripts",
+      "mode": "individual"
+    }
+  ],
+  "exact_game_source_check": {
+    "status": "FAIL",
+    "details": "Installed scripts.pbo contains 3059 .c files; 96 differ from P:\\scripts and 3 are missing from the WorkDrive tree."
+  },
+  "pbo_build": {
+    "artifacts": [
+      {
+        "path": "build/@Flux/addons/Flux_Core.pbo",
+        "bytes": 4660
+      },
+      {
+        "path": "build/@Flux/addons/Flux_UI.pbo",
+        "bytes": 10726
+      }
+    ],
+    "status": "PASS"
+  },
+  "presentmon": "NOT_FOUND",
+  "dayzdiag_launch": "BLOCKED: managed dayz-mcp launcher unavailable in this session",
+  "retail_launch": "NOT_ATTEMPTED: test workflow requires user-managed retail launch",
+  "performance_baseline": "NOT_RUN",
+  "metrics_captured": [],
+  "repeats_per_condition": 0
+}

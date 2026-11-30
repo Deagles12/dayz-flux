@@ -5,7 +5,7 @@
 
 - Analysis version: `0.1.0`
 - Root: `P:\scripts`
-- Generated: `2026-11-30T14:00:40Z`
+- Generated: `2026-11-30T16:34:38Z`
 - Corpus: **3,057 files**, **465,940 lines**, **7,270 classes**, **27,872 methods**, **2,261 loops**
 - Findings: **1,589** (P0: 18, P1: 54, P2: 191, P3: 1326)
 

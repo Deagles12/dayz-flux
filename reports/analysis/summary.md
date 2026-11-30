@@ -1,8 +1,8 @@
 # Flux Analysis Summary
 
-- Generated: `2026-11-30T14:00:40Z`
+- Generated: `2026-11-30T16:34:38Z`
 - Root: `P:\scripts`
-- Duration: 10.31 s
+- Duration: 21.55 s
 - Files: 3,057 | Lines: 465,940 | Classes: 7,270 | Methods: 27,872 | Loops: 2,261
 - Findings: 1,589
 
@@ -40,8 +40,8 @@
 - `CallLater`: 146
 - `GetItemInHands`: 139
 - `ConfigGetInt`: 122
-- `GetGame`: 112
 - `ConfigGetText`: 112
+- `GetGame`: 112
 - `PlaySound`: 98
 - `Call`: 76
 - `GetDayZGame`: 74
@@ -53,6 +53,6 @@
 - `EnumerateInventory`: 20
 - `GetObjectsAtPosition3D`: 9
 - `GetObjectsAtPosition`: 6
-- `CreateWidget`: 3
 - `GetWidget`: 3
+- `CreateWidget`: 3
 - `ConfigGet`: 0
