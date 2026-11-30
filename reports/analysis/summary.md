@@ -1,51 +1,51 @@
 # Flux Analysis Summary
 
-- Generated: `2026-11-30T16:34:38Z`
-- Root: `P:\scripts`
-- Duration: 21.55 s
-- Files: 3,057 | Lines: 465,940 | Classes: 7,270 | Methods: 27,872 | Loops: 2,261
-- Findings: 1,589
+- Generated: `2026-11-30T16:55:46Z`
+- Root: `build\vanilla-1.30.164423\scripts`
+- Duration: 13.14 s
+- Files: 3,059 | Lines: 464,308 | Classes: 6,808 | Methods: 28,010 | Loops: 2,266
+- Findings: 1,562
 
 ## Bands
 
-- P0: 18
-- P1: 54
-- P2: 191
-- P3: 1,326
+- P0: 14
+- P1: 43
+- P2: 169
+- P3: 1,336
 
 ## Categories
 
-- runtime: 760
-- architecture: 405
-- memory: 263
-- inventory: 124
-- ui: 26
-- effects: 9
+- runtime: 792
+- architecture: 359
+- memory: 258
+- inventory: 123
+- ui: 21
+- effects: 7
 - audio: 2
 
 ## Tracked symbol usage
 
-- `FindAnyWidget`: 2,325
-- `GetInventory`: 1,643
-- `new array`: 937
+- `FindAnyWidget`: 2,326
+- `GetInventory`: 1,644
+- `new array`: 934
 - `SetText`: 808
-- `GetPlayer`: 677
-- `foreach`: 623
+- `GetPlayer`: 679
+- `foreach`: 626
 - `Remove`: 418
 - `new map`: 409
-- `SetColor`: 397
+- `SetColor`: 401
 - `SEffectManager`: 216
-- `ConfigGetFloat`: 173
+- `ConfigGetFloat`: 174
 - `CreateWidgets`: 161
-- `CallLater`: 146
+- `CallLater`: 147
 - `GetItemInHands`: 139
-- `ConfigGetInt`: 122
+- `ConfigGetInt`: 121
+- `GetGame`: 113
 - `ConfigGetText`: 112
-- `GetGame`: 112
 - `PlaySound`: 98
 - `Call`: 76
 - `GetDayZGame`: 74
-- `PlayInWorld`: 68
+- `PlayInWorld`: 67
 - `new set`: 65
 - `ConfigGetString`: 51
 - `RaycastRV`: 42

@@ -1,39 +1,39 @@
 {
   "analysis_version": "0.1.0",
-  "root": "P:\\scripts",
-  "generated_at": "2026-11-30T16:34:38Z",
-  "duration_seconds": 21.55,
+  "root": "build\\vanilla-1.30.164423\\scripts",
+  "generated_at": "2026-11-30T16:55:46Z",
+  "duration_seconds": 13.14,
   "stats": {
-    "files": 3057,
-    "bytes": 14032881,
-    "lines": 465940,
-    "classes": 7270,
-    "methods": 27872,
-    "loops": 2261,
+    "files": 3059,
+    "bytes": 14001773,
+    "lines": 464308,
+    "classes": 6808,
+    "methods": 28010,
+    "loops": 2266,
     "parse_warnings": 0
   },
-  "total_findings": 1589,
+  "total_findings": 1562,
   "by_band": {
-    "P0": 18,
-    "P1": 54,
-    "P2": 191,
-    "P3": 1326
+    "P0": 14,
+    "P1": 43,
+    "P2": 169,
+    "P3": 1336
   },
   "by_category": {
-    "runtime": 760,
-    "ui": 26,
-    "memory": 263,
-    "effects": 9,
-    "inventory": 124,
-    "architecture": 405,
+    "runtime": 792,
+    "ui": 21,
+    "memory": 258,
+    "effects": 7,
+    "inventory": 123,
+    "architecture": 359,
     "audio": 2
   },
   "by_module": {
-    "4_world": 890,
-    "3_game": 299,
+    "4_world": 872,
+    "3_game": 291,
     "5_mission": 393,
     "1_core": 4,
-    "2_gamelib": 3
+    "2_gamelib": 2
   },
   "by_rule": [
     {
@@ -41,72 +41,80 @@
       "rule": "Per-frame override present",
       "category": "architecture",
       "severity": "info",
-      "occurrences": 405,
-      "max_score": 29.2
+      "occurrences": 359,
+      "max_score": 29.9
     },
     {
       "rule_id": "FLX-R025",
       "rule": "Repeated GetDayZGame()/g_Game access",
       "category": "runtime",
       "severity": "low",
-      "occurrences": 351,
-      "max_score": 64.7
+      "occurrences": 348,
+      "max_score": 64.9
     },
     {
       "rule_id": "FLX-R007",
       "rule": "Nested loops (O(n^2) candidate)",
       "category": "runtime",
       "severity": "high",
-      "occurrences": 168,
-      "max_score": 36.2
+      "occurrences": 169,
+      "max_score": 37.1
     },
     {
       "rule_id": "FLX-R030",
       "rule": "Object allocation per loop iteration",
       "category": "memory",
       "severity": "medium",
-      "occurrences": 153,
-      "max_score": 47.1
+      "occurrences": 154,
+      "max_score": 48.3
     },
     {
       "rule_id": "FLX-R021",
       "rule": "Inventory enumeration inside a loop",
       "category": "inventory",
       "severity": "high",
-      "occurrences": 106,
-      "max_score": 31.2
-    },
-    {
-      "rule_id": "FLX-R003",
-      "rule": "Config lookup inside a loop",
-      "category": "runtime",
-      "severity": "critical",
-      "occurrences": 80,
-      "max_score": 100.0
+      "occurrences": 105,
+      "max_score": 32.0
     },
     {
       "rule_id": "FLX-R004",
       "rule": "Container allocated per loop iteration",
       "category": "memory",
       "severity": "high",
-      "occurrences": 59,
-      "max_score": 64.5
+      "occurrences": 60,
+      "max_score": 66.1
+    },
+    {
+      "rule_id": "FLX-R033",
+      "rule": "Config child enumeration inside a loop",
+      "category": "runtime",
+      "severity": "info",
+      "occurrences": 58,
+      "max_score": 20.6
+    },
+    {
+      "rule_id": "FLX-R003",
+      "rule": "Config lookup inside a loop",
+      "category": "runtime",
+      "severity": "critical",
+      "occurrences": 57,
+      "max_score": 100.0
     },
     {
       "rule_id": "FLX-R006",
       "rule": "string.Format inside a loop",
       "category": "runtime",
       "severity": "medium",
-      "occurrences": 55,
-      "max_score": 69.0
+      "occurrences": 54,
+      "max_score": 70.7
     },
     {
       "rule_id": "FLX-R024",
       "rule": "Repeated config getters in one method",
       "category": "runtime",
       "severity": "medium",
-      "occurrences": 44,
-      "max_score": 51.7
+      "occurrences": 47,
+      "max_score": 56.7
     },
     {
       "rule_id": "FLX-R014",
@@ -114,7 +122,7 @@
       "category": "memory",
       "severity": "high",
       "occurrences": 34,
-      "max_score": 33.9
+      "max_score": 34.7
     },
     {
       "rule_id": "FLX-R016",
@@ -122,7 +130,7 @@
       "category": "runtime",
       "severity": "medium",
       "occurrences": 27,
-      "max_score": 80.6
+      "max_score": 73.3
     },
     {
       "rule_id": "FLX-R020",
@@ -130,23 +138,15 @@
       "category": "inventory",
       "severity": "critical",
       "occurrences": 18,
-      "max_score": 27.5
-    },
-    {
-      "rule_id": "FLX-R005",
-      "rule": "Allocation in a per-frame method",
-      "category": "memory",
-      "severity": "high",
-      "occurrences": 17,
-      "max_score": 35.8
+      "max_score": 28.2
     },
     {
       "rule_id": "FLX-R012",
       "rule": "Unconditional widget mutation in a per-frame method",
       "category": "ui",
       "severity": "medium",
-      "occurrences": 15,
-      "max_score": 57.5
+      "occurrences": 14,
+      "max_score": 58.9
     },
     {
       "rule_id": "FLX-R031",
@@ -154,7 +154,7 @@
       "category": "runtime",
       "severity": "low",
       "occurrences": 12,
-      "max_score": 16.6
+      "max_score": 17.0
     },
     {
       "rule_id": "FLX-R002",
@@ -162,15 +162,15 @@
       "category": "runtime",
       "severity": "high",
       "occurrences": 11,
-      "max_score": 71.5
+      "max_score": 73.3
     },
     {
-      "rule_id": "FLX-R023",
-      "rule": "Menu lookup in a per-frame method",
-      "category": "ui",
-      "severity": "medium",
-      "occurrences": 6,
-      "max_score": 80.6
+      "rule_id": "FLX-R005",
+      "rule": "Allocation in a per-frame method",
+      "category": "memory",
+      "severity": "high",
+      "occurrences": 10,
+      "max_score": 36.6
     },
     {
       "rule_id": "FLX-R009",
@@ -178,7 +178,7 @@
       "category": "runtime",
       "severity": "high",
       "occurrences": 6,
-      "max_score": 38.6
+      "max_score": 39.6
     },
     {
       "rule_id": "FLX-R018",
@@ -186,7 +186,7 @@
       "category": "effects",
       "severity": "high",
       "occurrences": 5,
-      "max_score": 34.8
+      "max_score": 35.7
     },
     {
       "rule_id": "FLX-R010",
@@ -194,23 +194,7 @@
       "category": "ui",
       "severity": "high",
       "occurrences": 4,
-      "max_score": 95.7
-    },
-    {
-      "rule_id": "FLX-R017",
-      "rule": "Effect creation in a per-frame method",
-      "category": "effects",
-      "severity": "critical",
-      "occurrences": 4,
-      "max_score": 33.7
-    },
-    {
-      "rule_id": "FLX-R013",
-      "rule": "CallLater scheduled from a per-frame method",
-      "category": "runtime",
-      "severity": "high",
-      "occurrences": 3,
-      "max_score": 52.5
+      "max_score": 98.1
     },
     {
       "rule_id": "FLX-R022",
@@ -218,7 +202,23 @@
       "category": "runtime",
       "severity": "medium",
       "occurrences": 3,
-      "max_score": 35.4
+      "max_score": 36.2
+    },
+    {
+      "rule_id": "FLX-R023",
+      "rule": "Menu lookup in a per-frame method",
+      "category": "ui",
+      "severity": "medium",
+      "occurrences": 2,
+      "max_score": 82.6
+    },
+    {
+      "rule_id": "FLX-R017",
+      "rule": "Effect creation in a per-frame method",
+      "category": "effects",
+      "severity": "critical",
+      "occurrences": 2,
+      "max_score": 34.6
     },
     {
       "rule_id": "FLX-R019",
@@ -226,7 +226,7 @@
       "category": "audio",
       "severity": "high",
       "occurrences": 2,
-      "max_score": 25.0
+      "max_score": 25.6
     },
     {
       "rule_id": "FLX-R027",
@@ -234,41 +234,41 @@
       "category": "ui",
       "severity": "high",
       "occurrences": 1,
-      "max_score": 32.6
+      "max_score": 33.5
     }
   ],
   "symbol_counts": {
+    "GetInventory": 1644,
+    "SetColor": 401,
     "GetWidget": 3,
-    "SEffectManager": 216,
+    "GetGame": 113,
     "Call": 76,
-    "ConfigGetText": 112,
-    "EnumerateInventory": 20,
-    "CreateWidgets": 161,
-    "new set": 65,
-    "GetDayZGame": 74,
-    "CreateWidget": 3,
-    "GetObjectsAtPosition": 6,
-    "ConfigGet": 0,
-    "GetGame": 112,
-    "GetPlayer": 677,
-    "ConfigGetFloat": 173,
-    "Remove": 418,
-    "PlayInWorld": 68,
-    "RaycastRV": 42,
-    "SetText": 808,
-    "PlaySound": 98,
-    "PlayOnObject": 40,
-    "new array": 937,
-    "SetColor": 397,
-    "GetObjectsAtPosition3D": 9,
-    "ConfigGetInt": 122,
-    "new map": 409,
     "GetItemInHands": 139,
-    "foreach": 623,
-    "FindAnyWidget": 2325,
+    "GetObjectsAtPosition3D": 9,
+    "SetText": 808,
+    "ConfigGet": 0,
+    "GetObjectsAtPosition": 6,
+    "FindAnyWidget": 2326,
+    "new set": 65,
+    "Remove": 418,
+    "ConfigGetInt": 121,
+    "GetDayZGame": 74,
+    "foreach": 626,
+    "RaycastRV": 42,
+    "ConfigGetFloat": 174,
+    "PlayInWorld": 67,
+    "PlaySound": 98,
+    "CreateWidget": 3,
+    "CreateWidgets": 161,
+    "SEffectManager": 216,
+    "CallLater": 147,
+    "EnumerateInventory": 20,
+    "new array": 934,
     "ConfigGetString": 51,
-    "GetInventory": 1643,
-    "CallLater": 146
+    "ConfigGetText": 112,
+    "PlayOnObject": 40,
+    "GetPlayer": 679,
+    "new map": 409
   },
   "errors": []
 }

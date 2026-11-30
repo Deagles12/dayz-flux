@@ -1,64 +1,64 @@
 # Vanilla Engine Map (generated)
 
-Corpus: 3,057 files, 7,270 classes.
+Corpus: 3,059 files, 6,808 classes.
 
 ## Largest classes by method count
 
 | Class | Base | Methods | File |
 |---|---|---:|---|
-| `PlayerBase` | `ManBase` | 626 | `4_world/entities/manbase/playerbase.c` |
-| `EntityAI` | `Entity` | 416 | `3_game/entities/entityai.c` |
-| `ItemBase` | `InventoryItem` | 300 | `4_world/entities/itembase.c` |
-| `FireplaceBase` | `ItemBase` | 172 | `4_world/entities/itembase/fireplacebase.c` |
-| `PluginDiagMenuClient` | `PluginDiagMenu` | 158 | `4_world/plugins/pluginbase/plugindiagmenu/plugindiagmenuclient.c` |
-| `DayZGame` | `CGame` | 150 | `3_game/dayzgame.c` |
-| `CarScript` | `Car` | 141 | `4_world/entities/vehicles/carscript.c` |
-| `DayZPlayerImplement` | `DayZPlayer` | 140 | `4_world/entities/dayzplayerimplement.c` |
-| `Object` | `IEntity` | 126 | `3_game/entities/object.c` |
-| `ComponentEnergyManager` | `Component` | 118 | `3_game/tools/component/componentenergymanager.c` |
-| `PluginConfigDebugProfile` | `PluginConfigHandler` | 117 | `4_world/plugins/pluginbase/pluginfilehandler/pluginconfighandler/pluginconfigdebugprofile.c` |
-| `Weapon_Base` | `Weapon` | 116 | `4_world/entities/firearms/weapon_base.c` |
-| `ConstructionBase` | `ConstructionBasic` | 110 | `4_world/classes/constructionbase.c` |
-| `ActionBase` | `ActionBase_Basic` | 110 | `4_world/classes/useractionscomponent/actionbase.c` |
-| `BaseBuildingBase` | `ItemBase` | 100 | `4_world/entities/itembase/basebuildingbase.c` |
-| `Man` | `Person` | 95 | `3_game/entities/man.c` |
-| `Container` | `LayoutHolder` | 92 | `5_mission/gui/inventorynew/containers/container.c` |
-| `CfgGameplayHandler` | `-` | 90 | `3_game/cfggameplayhandler.c` |
-| `MiscGameplayFunctions` | `-` | 89 | `4_world/static/miscgameplayfunctions.c` |
-| `MissionGameplay` | `MissionBase` | 86 | `5_mission/mission/missiongameplay.c` |
-| `Hologram` | `-` | 84 | `4_world/classes/hologram.c` |
-| `Transport` | `Pawn` | 80 | `3_game/vehicles/transport.c` |
-| `DayZPlayerInventory` | `HumanInventoryWithFSM` | 77 | `4_world/systems/inventory/dayzplayerinventory.c` |
-| `TentBase` | `ItemBase` | 76 | `4_world/entities/itembase/tentbase.c` |
-| `Environment` | `-` | 75 | `4_world/classes/environment/environment.c` |
-| `PluginSceneManager` | `PluginBase` | 75 | `4_world/plugins/pluginbase/pluginscenemanager.c` |
-| `ConstructionPartTypeData` | `-` | 74 | `4_world/classes/basebuilding/typeconstructiondata/constructionparttyped.c` |
-| `MotorbikeScript` | `Motorbike` | 74 | `4_world/entities/vehicles/motorbikescript.c` |
-| `Icon` | `LayoutHolder` | 74 | `5_mission/gui/inventorynew/containeditems/icon.c` |
-| `ConstructionPart` | `-` | 71 | `4_world/classes/basebuilding/constructionpart.c` |
-| `Edible_Base` | `ItemBase` | 70 | `4_world/entities/itembase/edible_base.c` |
-| `IngameHud` | `Hud` | 66 | `5_mission/gui/ingamehud.c` |
-| `SlotsIconBase` | `LayoutHolder` | 65 | `5_mission/gui/inventorynew/containeditems/slotsiconbase.c` |
-| `FlammableBase` | `ItemBase` | 64 | `4_world/entities/itembase/torch.c` |
-| `BoatScript` | `Boat` | 62 | `4_world/entities/vehicles/boatscript.c` |
-| `DustEffectManager` | `-` | 61 | `4_world/classes/dust/dusteffectsmanager.c` |
-| `GardenBase` | `ItemBase` | 60 | `4_world/entities/gardenbase.c` |
-| `ZombieBase` | `DayZInfected` | 60 | `4_world/entities/creatures/infected/zombiebase.c` |
-| `Debug` | `-` | 59 | `3_game/tools/debug.c` |
-| `AreaDamageManager` | `AreaDamageEvents` | 59 | `4_world/classes/areadamage/areadamagenew/areadamagemanager.c` |
+| `PlayerBase` | `ManBase` | 628 | `4_World/Entities/ManBase/PlayerBase.c` |
+| `EntityAI` | `Entity` | 416 | `3_Game/Entities/EntityAI.c` |
+| `ItemBase` | `InventoryItem` | 300 | `4_World/Entities/ItemBase.c` |
+| `FireplaceBase` | `ItemBase` | 172 | `4_World/Entities/ItemBase/FireplaceBase.c` |
+| `PluginDiagMenuClient` | `PluginDiagMenu` | 158 | `4_World/Plugins/PluginBase/PluginDiagMenu/PluginDiagMenuClient.c` |
+| `DayZGame` | `CGame` | 150 | `3_Game/DayZGame.c` |
+| `CarScript` | `Car` | 149 | `4_World/Entities/Vehicles/CarScript.c` |
+| `DayZPlayerImplement` | `DayZPlayer` | 140 | `4_World/Entities/DayZPlayerImplement.c` |
+| `Object` | `IEntity` | 126 | `3_Game/Entities/Object.c` |
+| `ComponentEnergyManager` | `Component` | 118 | `3_Game/tools/Component/ComponentEnergyManager.c` |
+| `PluginConfigDebugProfile` | `PluginConfigHandler` | 117 | `4_World/Plugins/PluginBase/PluginFileHandler/PluginConfigHandler/PluginConfigDebugProfile.c` |
+| `Weapon_Base` | `Weapon` | 116 | `4_World/Entities/Firearms/Weapon_Base.c` |
+| `ConstructionBase` | `ConstructionBasic` | 112 | `4_World/Classes/ConstructionBase.c` |
+| `ActionBase` | `ActionBase_Basic` | 110 | `4_World/Classes/UserActionsComponent/ActionBase.c` |
+| `BaseBuildingBase` | `ItemBase` | 102 | `4_World/Entities/ItemBase/BaseBuildingBase.c` |
+| `Transport` | `Pawn` | 100 | `3_Game/Vehicles/Transport.c` |
+| `Man` | `Person` | 95 | `3_Game/Entities/Man.c` |
+| `CfgGameplayHandler` | `-` | 92 | `3_Game/CfgGameplayHandler.c` |
+| `Container` | `LayoutHolder` | 92 | `5_Mission/GUI/InventoryNew/Containers/Container.c` |
+| `MiscGameplayFunctions` | `-` | 90 | `4_World/Static/MiscGameplayFunctions.c` |
+| `MissionGameplay` | `MissionBase` | 86 | `5_Mission/mission/missionGameplay.c` |
+| `Hologram` | `-` | 84 | `4_World/Classes/Hologram.c` |
+| `MotorbikeScript` | `Motorbike` | 84 | `4_World/Entities/Vehicles/MotorbikeScript.c` |
+| `ConstructionPartTypeData` | `-` | 79 | `4_World/Classes/BaseBuilding/TypeConstructionData/ConstructionPartTyped.c` |
+| `DayZPlayerInventory` | `HumanInventoryWithFSM` | 79 | `4_World/Systems/Inventory/DayZPlayerInventory.c` |
+| `ConstructionPart` | `-` | 76 | `4_World/Classes/BaseBuilding/ConstructionPart.c` |
+| `TentBase` | `ItemBase` | 76 | `4_World/Entities/ItemBase/TentBase.c` |
+| `Environment` | `-` | 75 | `4_World/Classes/Environment/Environment.c` |
+| `PluginSceneManager` | `PluginBase` | 75 | `4_World/Plugins/PluginBase/PluginSceneManager.c` |
+| `Icon` | `LayoutHolder` | 74 | `5_Mission/GUI/InventoryNew/ContainedItems/Icon.c` |
+| `Edible_Base` | `ItemBase` | 70 | `4_World/Entities/ItemBase/Edible_Base.c` |
+| `SlotsIconBase` | `LayoutHolder` | 68 | `5_Mission/GUI/InventoryNew/ContainedItems/SlotsIconBase.c` |
+| `BoatScript` | `Boat` | 66 | `4_World/Entities/Vehicles/BoatScript.c` |
+| `IngameHud` | `Hud` | 66 | `5_Mission/GUI/IngameHud.c` |
+| `FlammableBase` | `ItemBase` | 64 | `4_World/Entities/ItemBase/Torch.c` |
+| `DustEffectManager` | `-` | 61 | `4_World/Classes/Dust/DustEffectsManager.c` |
+| `GardenBase` | `ItemBase` | 60 | `4_World/Entities/GardenBase.c` |
+| `ZombieBase` | `DayZInfected` | 60 | `4_World/Entities/Creatures/Infected/ZombieBase.c` |
+| `Debug` | `-` | 59 | `3_Game/tools/Debug.c` |
+| `AreaDamageManager` | `AreaDamageEvents` | 59 | `4_World/Classes/AreaDamage/AreaDamageNew/AreaDamageManager.c` |
 
 ## Most-derived bases (inheritance hubs)
 
 | Base | Subclasses |
 |---|---:|
-| `(none)` | 1209 |
+| `(none)` | 741 |
 | `RecipeBase` | 220 |
 | `ActionContinuousBaseCB` | 176 |
 | `ActionContinuousBase` | 163 |
 | `ItemBase` | 115 |
 | `TreeHard` | 114 |
 | `Edible_Base` | 110 |
-| `Managed` | 87 |
+| `Managed` | 88 |
 | `Inventory_Base` | 83 |
 | `WeaponStableState` | 82 |
 | `RockBase` | 81 |

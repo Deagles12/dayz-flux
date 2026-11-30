@@ -72,6 +72,13 @@ R_CONFIG_LOOP = _r(RuleMeta(
     "Resolve the value once outside the loop, or cache it by classname in FluxConfigCache.",
     "Measure EnProfiler time for the method; config reads should drop to one per call.",
 ))
+R_CONFIG_CHILD_ENUM_LOOP = _r(RuleMeta(
+    "FLX-R033", "Config child enumeration inside a loop", "runtime", "info", "heuristic",
+    1, 2, 1,
+    "ConfigGetChildName commonly enumerates children by the current loop index; the call cannot be hoisted without changing the algorithm.",
+    "Treat this as expected enumeration. Cache a completed child list only if profiling proves this caller repeats the same traversal.",
+    "Measure caller frequency and child count in the actual scenario; this static pattern alone does not establish a bottleneck.",
+))
 R_ALLOC_LOOP = _r(RuleMeta(
     "FLX-R004", "Container allocated per loop iteration", "memory", "high", "heuristic",
     7, 2, 1,
@@ -440,10 +447,17 @@ def detect_method(parsed: ParsedFile, method: MethodInfo) -> list[Finding]:
     frame = method.name in FRAME_NAMES
 
     # ---- Config lookups in loops (strongest static signal) -----------------
-    cfg_hits = [t.line for t in tokens if t.text.startswith("ConfigGet")]
+    cfg_hits = [t.line for t in tokens
+                if t.text.startswith("ConfigGet") and t.text != "ConfigGetChildName"]
     cfg_loop = [ln for ln in cfg_hits if _in_any_loop(method, ln)]
     if cfg_loop:
         findings.append(_mk(R_CONFIG_LOOP, parsed, method, cfg_loop[0], len(cfg_loop), True))
+
+    cfg_child_enum_loop = sorted({tokens[i].line for i in _ident_calls(tokens, "ConfigGetChildName")
+                                  if _in_any_loop(method, tokens[i].line)})
+    if cfg_child_enum_loop:
+        findings.append(_mk(R_CONFIG_CHILD_ENUM_LOOP, parsed, method,
+                            cfg_child_enum_loop[0], len(cfg_child_enum_loop), True))
 
     # ---- GetGame inside loops ---------------------------------------------
     gg = _ident_calls(tokens, "GetGame")

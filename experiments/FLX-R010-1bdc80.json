@@ -1,9 +1,49 @@
 {
   "schema": "flux.experiment/1",
   "id": "FLX-R010-1bdc80",
-  "created_at": "2026-11-30T14:03:51Z",
+  "created_at": "2026-11-30T00:00:00Z",
   "status": "COMPILED",
   "runtime_status": "NOT_RUN",
+  "hypothesis": "NotificationUI.Update: reuse stable widget references and avoid repeated lookups. Expected call reduction only; frame-time benefit is unknown.",
+  "patch": {
+    "module": "Flux_UI",
+    "files": [
+      "src/Flux_UI/Scripts/3_Game/FluxUI/FluxNotificationCache.c"
+    ],
+    "summary": "Feature ui.notification_cache is opt-in and falls back to the vanilla method when disabled."
+  },
+  "feature_flag": "ui.notification_cache",
+  "baseline": {
+    "status": "NOT_RUN",
+    "scenario": null,
+    "runs": 0
+  },
+  "benchmark": {
+    "status": "NOT_RUN",
+    "vanilla": [],
+    "flux_disabled": [],
+    "feature_enabled": [],
+    "runs_per_condition": 0,
+    "raw_files": []
+  },
+  "implementation_checks": {
+    "exact_source": "build/vanilla-1.30.164423/scripts",
+    "validator": "PASS",
+    "pbo": "PASS",
+    "runtime": "NOT_RUN"
+  },
+  "candidate_metrics": {
+    "vanilla_widget_lookups_per_call": 5,
+    "expected_after_warm_cache": 0,
+    "measured_calls": null,
+    "measured_time_ns": null
+  },
+  "risks": [
+    "Widget reference invalidation/lifecycle",
+    "Vanilla body drift across game updates",
+    "The cost may be below measurement noise"
+  ],
+  "decision": "BLOCKED: no runtime test or baseline. Not accepted and not VERIFIED.",
   "candidate": {
     "id": "FLX-R010-1bdc80",
     "rule_id": "FLX-R010",
@@ -34,13 +74,6 @@
     "status": "DISCOVERED",
     "runtime_status": "NOT_RUN"
   },
-  "hypothesis": "NotificationUI.Update resolves five child widgets per fading notification per frame. Caching them per notification root removes 5*N widget-tree searches per frame without changing fade math or delete ordering.",
-  "patch": {
-    "module": "Flux_UI",
-    "summary": "modded NotificationUI overrides Update; children are resolved once and stored in a bounded map keyed by the notification root. Feature flag ui.notification_cache falls back to super.",
-    "integration": "Shipped in Flux_UI and enabled by default (flag can disable).",
-    "files": []
-  },
   "measurement_protocol": {
     "scenarios": [
       "04-chernogorsk",
@@ -56,24 +89,5 @@
       "B": "vanilla + this module only"
     },
     "statistics": "bootstrap 95% CI + Mann-Whitney U; verdict only if CI excludes zero"
-  },
-  "measurements": {
-    "baseline": [],
-    "treatment": []
-  },
-  "evidence": {
-    "validator": {
-      "passed": true
-    },
-    "benchmark": null,
-    "note": "Validator PASS proves the script parses and resolves; it does not prove a speedup."
-  },
-  "risks": [
-    "Update body is copied from vanilla; a future build change must be re-diffed.",
-    "Stale widget references if the notification root is destroyed outside the alpha<=0 path."
-  ],
-  "compatibility": [
-    "Vanilla-only override of a client UI class; no server interaction."
-  ],
-  "notes": ""
+  }
 }

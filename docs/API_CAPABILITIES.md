@@ -1,19 +1,20 @@
 # API capabilities and source evidence
 
-Evidence basis: `P:\scripts` on 2026-11-30. This tree is **not byte-equivalent**
-to the installed `scripts.pbo` (validator found 96 differing and 3 missing
-files); re-check every entry against an exact-build extraction before shipping.
+Evidence basis: exact `F:\Steam\steamapps\common\DayZ\dta\scripts.pbo`
+extraction for Steam build 27029119 / DayZ 1.30.164.423. Extracted source is
+kept under ignored `build/vanilla-1.30.164423/scripts`; never edit it.
 
 | Capability | Evidence | Status / boundary |
 |---|---|---|
-| Notification child lookup via `FindAnyWidget` | `P:\scripts\3_Game\client\notifications\notificationui.c:203-207` | Confirmed in WorkDrive tree inside `NotificationUI.Update`; repeated tree lookup is not proof of material frame-time cost. |
-| Notification update override | `P:\scripts\3_Game\client\notifications\notificationui.c:188-230` (`NotificationUI.Update`; candidate `FLX-R010`) | Class/method exists in tree; exact body and override compatibility require installed-build source check. |
-| Mission frame update hook | `P:\scripts\5_Mission\mission\missiongameplay.c:287` (`MissionGameplay.OnUpdate`; candidate `FLX-R032`) | Candidate surface exists. Invocation frequency is frame-level when mission is active; do not add platform-wide work there without a measured need. |
-| Config tree traversal calls | `P:\scripts\4_World\classes\useractionscomponent\actions\continuous\actionskinning.c:272` (`ConfigGetChildName`) | Confirmed call site; loop-bound count from analyzer is static, not observed runtime count. |
-| Addon entry points and script module declarations | `src/Flux_Core/config.cpp`, `src/Flux_UI/config.cpp` | Confirmed in project, not vanilla API evidence. |
-| DayZ render visibility/LOD/culling/batching/streaming control from Enforce Script | No verified declaration/call site recorded | **Unavailable / unproven**. Do not implement or claim such control until a matching vanilla API is located. |
-| DayZDiag managed launch lifecycle | No dayz-mcp launch tool available in this session | **Unavailable in this session**; do not shell-launch around the required lifecycle. |
+| `HandsPreview.UpdateInterval` override and widget lookup | `build/vanilla-1.30.164423/scripts/5_mission/gui/inventorynew/containeditems/handspreview.c:79-98` | Confirmed. Console additionally gates `Combine` / `Swap` visibility with `GetInput().IsEnabledMouseAndKeyboardEvenOnServer()`. Cache must preserve that condition. |
+| `GetInput().IsEnabledMouseAndKeyboardEvenOnServer()` | `build/vanilla-1.30.164423/scripts/3_game/dayzgame.c:138,249` | Confirmed vanilla use on `g_Game`; the HandsPreview override preserves the console-only gate. Exact-source validator PASS confirms resolution in the experiment addon. |
+| Notification fade child lookup | `build/vanilla-1.30.164423/scripts/3_game/client/notifications/notificationui.c:188-230` | Confirmed. Five lookups per still-fading timer widget per UI update. Invocation is only while a removed notification/voice widget is fading; not five lookups for every active notification. Runtime cost remains unmeasured. |
+| Heat buffer HUD update | `build/vanilla-1.30.164423/scripts/5_mission/gui/ingamehudheatbuffer.c:65-156` | Confirmed client HUD path. Update reads player heat state and looks up stage widgets; experiment caches only stable widget references. No frame-time evidence yet. |
+| `ConfigGetChildName` indexed enumeration | `build/vanilla-1.30.164423/scripts/4_world/classes/useractionscomponent/actions/continuous/actionskinning.c:272` | Enumeration depends on the loop index; hoisting the call changes semantics. Analyzer now reports this as informational `FLX-R033`, not critical repeated lookup. |
+| `NotificationUI.Update` and `HandsPreview.UpdateInterval` | Same paths above | Both are Enforce `modded class` override surfaces and the current addon validator resolves them against this exact source. This establishes compile compatibility only, not runtime correctness. |
+| `MissionGameplay.OnUpdate` | `build/vanilla-1.30.164423/scripts/5_mission/mission/missiongameplay.c` (see method body) | Frame path. Do not add global polling or extra frame work; cache candidates must first prove cost and lifecycle. |
+| Rendering visibility, resolution LOD, proxy/material batching, HLOD, impostors, streaming, frustum/occlusion culling | No verified vanilla Enforce declaration/call site recorded | Unavailable / engine-owned unless a 1.30 declaration is found. Do not infer an API from other engines or mods. |
+| DayZDiag managed lifecycle | No DayZ MCP launch tool is exposed in this session | Runtime test blocked in this session. Do not launch the executable directly to bypass the managed test workflow. |
 
-This file records only a small set of source observations made during the
-environment repair. It is not the completed API/call-graph audit for all 72
-P0/P1 findings.
+Exact-source identity evidence is recorded in `reports/analysis/source-sync-27029119.json`.
+This file records source/API observations, not runtime profiling results.

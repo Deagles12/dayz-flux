@@ -37,6 +37,23 @@ def test_config_lookup_inside_loop_is_detected():
     assert "FLX-R003" in found
 
 
+def test_config_child_enumeration_is_not_ranked_as_redundant_lookup():
+    src = """
+    class A {
+        void Enumerate(string path, int count) {
+            for (int i = 0; i < count; i++) {
+                string child;
+                GetGame().ConfigGetChildName(path, i, child);
+            }
+        }
+    };
+    """
+    fs = findings_for(src)
+    ids = {finding.rule_id for finding in fs}
+    assert "FLX-R033" in ids
+    assert "FLX-R003" not in ids
+
+
 def test_getgame_in_loop_is_detected_once():
     src = """
     class A {

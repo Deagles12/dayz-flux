@@ -1,23 +1,20 @@
 # Next tasks
 
-1. Restore exact source/build identity: make the vanilla source tree match the
-   installed DayZ build (or extract the
-   installed build's `scripts.pbo` and validate against that exact source).
-2. Install/locate PresentMon and make the managed DayZDiag launcher available;
-   capture vanilla, Flux-disabled, and one feature-enabled condition, five runs
-   each, with raw CSVs and machine/game metadata.
-3. Complete the 18 P0 and 54 P1 audit: read each owning class, trace callers,
-   determine side and runtime frequency, verify Enforce Script interception,
-   classify the finding, and record risk/test plan. Keep analyzer priority as a
-   triage hint only.
-4. Review the six addon trees from the actual candidate revision. The current
-   checkout has uncommitted deletions for four of them; preserve this state
-   until the owner confirms the intended revision boundary.
-5. For any candidate with a measured baseline, implement one independently
-   reversible, feature-flagged patch with a vanilla fallback; validate, boot,
-   profile, A/B, and regression-test before acceptance.
-6. Research renderer boundaries against confirmed 1.30 APIs. Prioritize
-   evidence that normal Enforce Script cannot control engine-owned visibility,
-   LOD, batching, streaming, frustum, or occlusion systems.
-7. Commit only after reviewing and separating the existing worktree changes
-   from the changes belonging to the current task.
+1. Expose/restore the supported managed DayZDiag launch lifecycle in this
+   development session; do not bypass it with a direct executable launch.
+2. Protect the Mod Studio personal test world and its existing mod set. Prepare
+   an isolated disposable test profile/server before runtime installation.
+3. Run A (vanilla), B (Flux loaded with all features off), C (one UI feature on)
+   in identical scenarios, at least five captures per arm, with PresentMon and
+   system sampling. Save raw CSVs, logs, EnProfiler reports, settings, and run
+   metadata under `benchmarks/results`.
+4. Manually inspect every class and dynamic caller represented by the 57
+   exact-build P0/P1 rows in `reports/audit/p0-p1-audit.json`; add server/client
+   and event-registration evidence, and resolve each heuristic false-positive
+   verdict. Do not use textual reference counts as runtime counts.
+5. Reassess the three UI caches independently after runtime results. Keep only
+   candidates with repeatable, user-visible performance gain and no functional
+   regressions; otherwise remove their overrides.
+6. Continue renderer API research only when a 1.30 Enforce declaration exposes
+   the required data/control path; do not pursue engine injection or asset
+   visibility reductions.

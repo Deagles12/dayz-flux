@@ -1,0 +1,801 @@
+{
+  "generated_at": "2026-11-30",
+  "installed_build": "1.30.164.423",
+  "steam_buildid": "27029119",
+  "installed_pbo_sha256": "ea75a8ffb69304f2ee15c0dd60094a93e033a516a08a26d1eaf4c7ea25d91c60",
+  "workdrive_root": "P:\\scripts",
+  "installed_source_root": "D:\\git\\dayz-flux\\build\\vanilla-1.30.164423\\scripts",
+  "installed_c_files": 3059,
+  "workdrive_c_files": 3056,
+  "comparison_counts": {
+    "CODE_TOKEN_DIFFERENCE": 94,
+    "COMMENT_OR_WHITESPACE_ONLY": 2,
+    "ONLY_IN_INSTALLED_PBO": 3
+  },
+  "differences": [
+    {
+      "path": "3_Game/CfgGameplayDataJson.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "b8141cb884b174e9d95cf3caf4466ca960275f267e61b9fbe221eb23f3952810",
+      "workdrive_sha256": "c580ab07e354664eec021fbe7786b734450cab5b7445f40519b57dd7fbe2a3ad",
+      "installed_lines": 461,
+      "workdrive_lines": 459
+    },
+    {
+      "path": "3_Game/CfgGameplayHandler.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "72bf3a62bb12b02273c99fc61c0e614ae27fc344d7b78a9b1503247efb6d0d95",
+      "workdrive_sha256": "640b0003f06fc176fbb5bfe4bee279d1e8615d61b928373aa7524d6dc93d92e0",
+      "installed_lines": 547,
+      "workdrive_lines": 537
+    },
+    {
+      "path": "3_Game/Colors.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "491221501aefa39bffbf2fcbe7c042188e87aa2baa33a22c5d3e88269d4b3348",
+      "workdrive_sha256": "0a11de81bca08f96a7380583d210f56142146a8b62a0ffde343db1fd543b4e88",
+      "installed_lines": 79,
+      "workdrive_lines": 78
+    },
+    {
+      "path": "3_Game/constants.c",
+      "status": "COMMENT_OR_WHITESPACE_ONLY",
+      "installed_sha256": "40bd5838d984474df7b7037f7919cd500807b3818b517e465ecc444192b234be",
+      "workdrive_sha256": "2d59d1022fa28745a20435851eff090822f8c412b61f4401ffaabd5b135f11c0",
+      "installed_lines": 1168,
+      "workdrive_lines": 1168
+    },
+    {
+      "path": "3_Game/DayZAnimEvents.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "9465196499a705d3ddbe1fbd6952c65bac846a2da00c0950c31559b1d68b6339",
+      "workdrive_sha256": "81b70e287f243c6bc6a649cb6479c1c22544e315be3ae02ccb058423e743d151",
+      "installed_lines": 368,
+      "workdrive_lines": 366
+    },
+    {
+      "path": "3_Game/DayZGame.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "619e484c50d465fc3b7668914f1da6bc73d8df421fd07bc440d301e311c11f45",
+      "workdrive_sha256": "c4d636570b28ceffb4e32334aa60a249f573fbc3416064409ccdfc20135f2913",
+      "installed_lines": 4080,
+      "workdrive_lines": 4079
+    },
+    {
+      "path": "3_Game/Entities/CachedInfosInstanced.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "dd7cecb5c50afdd823cc71f910dbeaa164312857204b57bc50e41ad3911fb80e",
+      "workdrive_sha256": "394aefdcf9ef3dea9abebb175bdecf9e1ab06d4b44c8ced7f7f69b3d50947c96",
+      "installed_lines": 202,
+      "workdrive_lines": 198
+    },
+    {
+      "path": "3_Game/Entities/DayZAnimal.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "bcd34c0cf45a0e65c718c78448718835b94946ab950b734c36d8cdff2ea3466b",
+      "workdrive_sha256": "c1600a8c4c1bd112245024c9dd3a4ce90e519e0441b24ab06af715c361f896e8",
+      "installed_lines": 1028,
+      "workdrive_lines": 1013
+    },
+    {
+      "path": "3_Game/Entities/EntityAI.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "ee02a790045f663a91b74030d50fbd870dbb63ef443001d6c32a9d5c82273766",
+      "workdrive_sha256": "c56a1ed22224f31766bf80b8c547eb265f98a2b7997a73f00f8b89933d6cbbe3",
+      "installed_lines": 4950,
+      "workdrive_lines": 4943
+    },
+    {
+      "path": "3_Game/Entities/Man.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "332eaffda3a97de7ede81a6e71c17c93396a1184b508a4486d02d9c44449bfd3",
+      "workdrive_sha256": "8dc9c76f3acccfca9a99745a1984dbc11f1f536d85d16ba7b2a0cb1c88db394c",
+      "installed_lines": 933,
+      "workdrive_lines": 932
+    },
+    {
+      "path": "3_Game/Global/ErrorModuleHandler/ClientKickedModule.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "56775910aa3f54539b97083730a16602901aa33f51bc7b09110bf5fc8d9b4b4e",
+      "workdrive_sha256": "4afba7c241d3591aa622e9255cac5d625ce9cbbcaccfb03d088634b50b119828",
+      "installed_lines": 367,
+      "workdrive_lines": 365
+    },
+    {
+      "path": "3_Game/ObjectSpawner.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "6745a8db74ffb574585222daadbc180c3161f6d817c1b9344ffdaa39dad6abbf",
+      "workdrive_sha256": "7955aca08479686ffe6a70a431050cdd62c24035c09011b16028bd69981ea368",
+      "installed_lines": 151,
+      "workdrive_lines": 151
+    },
+    {
+      "path": "3_Game/PlayerConstants.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "edb77a12abe773f125443e3e941938438ebf4a22076f68d54ddece894a845db3",
+      "workdrive_sha256": "3fb0760ae17fcd832c9731f5f8f37d11bd4e80dc61d68f97b2e91b4199ea7707",
+      "installed_lines": 290,
+      "workdrive_lines": 287
+    },
+    {
+      "path": "3_Game/Systems/Construction_Basic.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "d4471ea0c282123c106ed9d6e266c48d4d72f15885791f3e6044595a504b627e",
+      "workdrive_sha256": "9a26fa8ee7a1d40ee18d48005ccba534a22684e2315a3422fc7ae205ece223ef",
+      "installed_lines": 49,
+      "workdrive_lines": 44
+    },
+    {
+      "path": "3_Game/Systems/Inventory/Inventory.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "2b76a636dff5e26dc3208d971ac8cd89d0ee01d497f7dcdc26a7c645a13a497b",
+      "workdrive_sha256": "e259fbd18febd32b5874603d480547b371534639bc1d814383c2608e4942fcaf",
+      "installed_lines": 1392,
+      "workdrive_lines": 1391
+    },
+    {
+      "path": "3_Game/Vehicles/Transport.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "a94dca6d8797dc5628f290a0156ca036453956cf4434cb20b2ddc1e98389d364",
+      "workdrive_sha256": "9938f0f6bcac4dd7b90b03eac88b558e811e161357c92f4862ba6dcc28909431",
+      "installed_lines": 1463,
+      "workdrive_lines": 1214
+    },
+    {
+      "path": "4_World/Classes/BaseBuilding/ConstructionActionData.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "8b705bb516f2b5bab99fb42616429515752cb8d10b677afeefa71e6532ce4d38",
+      "workdrive_sha256": "0e377dea179cadf2a2fd40525c554c068b86b5e6a1d50a34f13c29a445632e82",
+      "installed_lines": 631,
+      "workdrive_lines": 628
+    },
+    {
+      "path": "4_World/Classes/BaseBuilding/ConstructionConstants.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "0c9f816a938b2a464c7f5fb784f7afbb4bba72e5f3587e56711f3782e4b03c16",
+      "workdrive_sha256": "3de68b051286669dbaf6b14e7588c17ac7939e929e1aa56a2f0b78fe7db0e166",
+      "installed_lines": 27,
+      "workdrive_lines": 26
+    },
+    {
+      "path": "4_World/Classes/BaseBuilding/ConstructionDebugs.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "15f54c6c171ef3ef231de3834fc35b98467a6e6dcd06358d35bbeb979d118334",
+      "workdrive_sha256": "20e60b1e6da9daa80938793a3b6c8a1808aba6b85171bcb1f99d71a7d870202c",
+      "installed_lines": 428,
+      "workdrive_lines": 427
+    },
+    {
+      "path": "4_World/Classes/BaseBuilding/ConstructionPart.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "6899e90a737c208981aaedf0324c7efbbec9e0d737d80d70cf287a20b6428969",
+      "workdrive_sha256": "511905ea96bb7438de13d9e9dd7cded460cceab91a97f736a431704b6935382d",
+      "installed_lines": 1302,
+      "workdrive_lines": 1145
+    },
+    {
+      "path": "4_World/Classes/BaseBuilding/DetectionBoxData.c",
+      "status": "ONLY_IN_INSTALLED_PBO",
+      "installed_sha256": "9dd4bec9ec425d99d36a5d7c9b1be3ad1766cdcc576339448be215a782330f3a"
+    },
+    {
+      "path": "4_World/Classes/BaseBuilding/TypeConstructionData/ConstructionPartTyped.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "ac1569eb5ede7d85ebd148fc21873ff77fb5a6e8d34b9989c8c58b295c1c8888",
+      "workdrive_sha256": "34ac3b41ab3e24b8fa863f49076087e99ca64f59f0fb0a19959982508b87af14",
+      "installed_lines": 773,
+      "workdrive_lines": 696
+    },
+    {
+      "path": "4_World/Classes/BleedingSources/BleedingSourcesManagerBase.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "8f1fd8f7503a36c3db1874fd6915178cbaa583be298b5db48dc4d35f5a56d812",
+      "workdrive_sha256": "5566ebbfcea2539f31a7d46cdbbd50189448c82a60b76fdc7b47409c3c5f8f2a",
+      "installed_lines": 339,
+      "workdrive_lines": 334
+    },
+    {
+      "path": "4_World/Classes/BleedingSources/BleedingSourcesManagerServer.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "02f3034bb4bf777ee441644941f0a796f2102e96643757e5428ca3c66d854af6",
+      "workdrive_sha256": "ebcb6687ef08e60c59c913f04a20fffa0101b1def69b94ee857b45b1de333efa",
+      "installed_lines": 298,
+      "workdrive_lines": 303
+    },
+    {
+      "path": "4_World/Classes/CodeLockComponent.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "f492cdb9fd4bf3948cd1316ca3252d632b7856caa89fa984aab95580df4a2d11",
+      "workdrive_sha256": "357791ff0df1bb1a27c3f9067030bbc00dd965ff13f713e5d0981c5b66617a16",
+      "installed_lines": 849,
+      "workdrive_lines": 703
+    },
+    {
+      "path": "4_World/Classes/CodeLockVisualManager.c",
+      "status": "COMMENT_OR_WHITESPACE_ONLY",
+      "installed_sha256": "a8110658431daa10a2105272bdbddae166b643916ded73645329f9abe515c6bf",
+      "workdrive_sha256": "bc57a5da00d7cbecf432ad7a21222104d805cd916df007bcaa689d52bcc4eab7",
+      "installed_lines": 536,
+      "workdrive_lines": 536
+    },
+    {
+      "path": "4_World/Classes/ConstructionBase.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "9214d1068ee951691c9f0bb334e318cd5fef9025df900222f30b3ec1232532e1",
+      "workdrive_sha256": "c2d5e28fa212808f4d111bf375ebc2857339160c8fc7e0f4d704b057a0a4e567",
+      "installed_lines": 2700,
+      "workdrive_lines": 2604
+    },
+    {
+      "path": "4_World/Classes/EmoteManager.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "e8a5b22615493e3ddf5085feaca9f6f4c101f7289bfa18963422e3c5d2c2267a",
+      "workdrive_sha256": "2ad00b247b95cdee6244648f8e11bfcfe7ab5425a6264f49e644e5c202796f62",
+      "installed_lines": 1434,
+      "workdrive_lines": 1424
+    },
+    {
+      "path": "4_World/Classes/Environment/Environment.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "8681daf40885c9360c78b9e9da8e9024b597a59811d967e6d69c401e7d45f242",
+      "workdrive_sha256": "4dbbad1018bbac0b781d6c619f91e16a278c4fff421fe511ec23287f5bc8f23c",
+      "installed_lines": 2375,
+      "workdrive_lines": 2380
+    },
+    {
+      "path": "4_World/Classes/PlayerModifiers/Modifiers/diseases/HeatStroke.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "c51976f662b163c36ded79c1f9518e2458eee4d13b9af7c948c55db2a79c494b",
+      "workdrive_sha256": "875d375007bdc01504f63804d845dd8bd49f90248c497d9e6a739dd5a56a63a7",
+      "installed_lines": 396,
+      "workdrive_lines": 396
+    },
+    {
+      "path": "4_World/Classes/PlayerSymptoms/StateManager.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "1c24cede15d756174e3a085e54a64ac90c14d7d7e5087cf04baa37a40a4567df",
+      "workdrive_sha256": "b4d48888962b0e4e46947919165f541940370f9d27e24a7f7457e8a82ab78056",
+      "installed_lines": 1041,
+      "workdrive_lines": 1041
+    },
+    {
+      "path": "4_World/Classes/Rebuilding/ConstructionEffects.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "9806119160787a0fddfa3d3bf16e9aad1951212d8403c4444b02642d8573842f",
+      "workdrive_sha256": "204d0530b95597ceec8d1066ddc5cf3b507acd8848a8b8945fc622e3431fba81",
+      "installed_lines": 354,
+      "workdrive_lines": 274
+    },
+    {
+      "path": "4_World/Classes/Recipes/Recipes/PurifyWater.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "53a0642996f908ee107d19873b6dc894f1080848e1b1d28e280843848d7dc5fa",
+      "workdrive_sha256": "dfc18e66fa5dac43101598eb358c20bab57f40fc2be705c26fd1b17cc4bfbb75",
+      "installed_lines": 82,
+      "workdrive_lines": 80
+    },
+    {
+      "path": "4_World/Classes/Recipes/Recipes/SawoffMosin.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "0ef3748249591bd1fc8de4e639e548edc4f02f23fae82aa49c54ed852841758f",
+      "workdrive_sha256": "1701d3ec9777b071274f68c427294a3d89d99d4bb9aa33dfc811d4cfe2f63994",
+      "installed_lines": 63,
+      "workdrive_lines": 53
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/ActionInput.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "3e0a40b7fb764b265e0f547af2057495276e2ad159b5fb1f845a39360626867a",
+      "workdrive_sha256": "ac76788ae88d55ff971fcfa8ae678f5e468609753f067ae01f445afcdfff1af4",
+      "installed_lines": 1035,
+      "workdrive_lines": 1035
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/ActionManagerBase.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "55fc268d940d913b60d6e3ff1090836f32fb488a32621b0d970b2448813ae269",
+      "workdrive_sha256": "5ad96eb66df100bc6e1f703873f28bda0f35581896a239a48b3e60f5bc75894b",
+      "installed_lines": 378,
+      "workdrive_lines": 374
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/ActionManagerClient.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "592a7fed6e9388e4388b5ce596cfb324d0fa445502b9bb304b31d2106ff9de9c",
+      "workdrive_sha256": "87ccfebd3d13e145130b5082bfb1a4b407adb12054b387605f3135702427e5c9",
+      "installed_lines": 1361,
+      "workdrive_lines": 1354
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionBuildPart.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "eff990bc5be94da2ddea2a57f58d927658e033b8244308b83926bda5848101bb",
+      "workdrive_sha256": "0c8606a1800f92bdd535e67231fa520d4206c7685aff5cc8ddaa5103230aa4bd",
+      "installed_lines": 543,
+      "workdrive_lines": 543
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionCraftBolts.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "d3e65b0494290dc4dacc48f3fe8f58ba77ba21ff22df94817d04d75213f2f661",
+      "workdrive_sha256": "8f4ea25641f2f6be9cde6ce8e834c37da05f45c532170a250df1a2be17cc0311",
+      "installed_lines": 155,
+      "workdrive_lines": 139
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionCraftBoltsFeather.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "4742261914d7c3b6acaa3df30ea50cd2958958945afe57c6fb3d2b8807f07d55",
+      "workdrive_sha256": "c8769e8b8cb12d8bb6b5c11e770f61b8f4f14891d6e1be3590f37f83df0d6357",
+      "installed_lines": 127,
+      "workdrive_lines": 112
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionDestroyPart.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "e29e4c13bf722e1e8257121f74de13b8cd4c7a7dc926482337f0b6f085290bca",
+      "workdrive_sha256": "38e743699ea0cf0dd7cee56ed436bfe7b216257811f62de8a95cd3ab5c46bbcb",
+      "installed_lines": 129,
+      "workdrive_lines": 129
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionDismantlePart.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "9b92d1baf11602af8223f29a09a9500a136f01bfcd7b0b7e01ea6e8b40577e9b",
+      "workdrive_sha256": "a9dcd6240089e4f44ebef0a5943de0d88bc96b71498365d4dc0925a6623c20bb",
+      "installed_lines": 304,
+      "workdrive_lines": 304
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionDrinkPondContinuous.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "8b52a0f3eff0e452b9af5286c09b92cd3043925dd68cfc5473684eaa36a55d54",
+      "workdrive_sha256": "6eb01b85f27c411b5901c41c8f969b3ecc9421c14e5c8e938a8660cadd6d14d7",
+      "installed_lines": 137,
+      "workdrive_lines": 149
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionFillBottleBase.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "3ef6faa5adb7d3c9215de84fe0f9806289ad2d193cc254c011437e6f5c22b065",
+      "workdrive_sha256": "d7f64656b51479fe673ac2a2922b04d37e75350b8e1732977247ab9ce58502ff",
+      "installed_lines": 162,
+      "workdrive_lines": 160
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionFishingNew.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "702e058b274cf719661e7cb59a27bb4698ab745d9e70b964fde4785ebf8f8a51",
+      "workdrive_sha256": "6ab497af28c2e5de810785f90fb3482e75f0d400c30df2a4ece4ba47640798b6",
+      "installed_lines": 518,
+      "workdrive_lines": 486
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionLockAttachment.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "9cc295ab491438a2fc0a6ac8f9f9ba5a120e4a621b49080593fe69f76057fc3a",
+      "workdrive_sha256": "e5afb414f2b7dc09f5abb53163ab67ea437c12ec51c264cef39dbcff26382fbe",
+      "installed_lines": 163,
+      "workdrive_lines": 172
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionObtainLiquidBase.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "a27904869af6ac391b349daffbb429595594cc518650ca91a4dceec16ec3cba8",
+      "workdrive_sha256": "8dc4b31d969a2ef38f86a7c70127778096ba8739f217e5e6204f5a0a58570acc",
+      "installed_lines": 169,
+      "workdrive_lines": 163
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionPartInfo.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "df8e654db7180c6ce846a7f2f984e657bf968d13bde120379bb0a259e7714307",
+      "workdrive_sha256": "e47d380b65fa404eda058a6b535f5f63ed91b4ba09a163c38dcd22987479b874",
+      "installed_lines": 302,
+      "workdrive_lines": 276
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionRepairPart.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "4e5a4dead3a81767d01a88b63d6086d9a89e25de53623d55fca530d532e2993b",
+      "workdrive_sha256": "8bae3f5ce55daf2a5f8155158d8bdb62f218bbc9546ed69fafb2fb120463e368",
+      "installed_lines": 220,
+      "workdrive_lines": 220
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionWashHandsWater.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "3854c5176fadb741b38a95fbaf8156327d7d699852210b17adc18b84e6ca81db",
+      "workdrive_sha256": "63e7e1634e62dec53ecbfb8464309947e6eae03b2793fb910005e3e1a3fa6307",
+      "installed_lines": 87,
+      "workdrive_lines": 63
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionWashHeadItemContinuous.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "338bb224326f1f34f7a960f58f022eaab762f77f6d29afb1b1c6a1514a92b026",
+      "workdrive_sha256": "edf7d03e4ae44d7e03c254e11d63fffcafd88452f07e10fbf623d06d9f6d0290",
+      "installed_lines": 52,
+      "workdrive_lines": 50
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionWashHeadWater .c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "9d9cc09194b3ba4e6203e8a5d360d6ff2169273c9fc4eee2348eed652d2b1b5f",
+      "workdrive_sha256": "7043f4a65bf56648ed037232442e0097dae063197cd0a82fc7528a8a4fe26c91",
+      "installed_lines": 66,
+      "workdrive_lines": 54
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionWetClothingInHandsBase.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "3ec1e9a5f0d75689c8d5502e6558cc85e9f00c3473ea00709dcce8282da266a6",
+      "workdrive_sha256": "90434550eeb71c2b58ea84b796813bbca58979517fd8d315b4bd49b5015f8a95",
+      "installed_lines": 62,
+      "workdrive_lines": 67
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionWetClothingInHandsWater.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "497e8e321c7d64a28e257d63357dfb14432d45aaa649f98401bb96501bb0fe5e",
+      "workdrive_sha256": "b2a0e91f236a2899c066e441bea3030bb3253518658b0e86817f051d9c2d37fc",
+      "installed_lines": 51,
+      "workdrive_lines": 48
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Instant/ActionBuildPartInstant.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "79075aef0eda065d720cca21a1e2396c3fca8e84a0ced5ec65faab09d5add66b",
+      "workdrive_sha256": "dc33cbe85aa25abf53a42cf5fb27775348f963d6f904f6c36ba093062482db5b",
+      "installed_lines": 222,
+      "workdrive_lines": 222
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Instant/ActionDestroyPartInstant.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "d7040fb07a8ce4ad2668ff869ba183bc5da43142af5bb89cfdba7724bd078852",
+      "workdrive_sha256": "052c904d722cd42504c64249e826a663f1302e19d1732702557c952059c4058f",
+      "installed_lines": 85,
+      "workdrive_lines": 85
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Instant/ActionDismantlePartInstant.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "84ee080f626c3cf0d3190f26b0fc1e7b184be11d3f83dc83e07a1f946b7cb2ec",
+      "workdrive_sha256": "2c0c8d8edbe4f58b39ee8d19f194b7d30fbd35b65cf87361cd85a7b13c3e89c0",
+      "installed_lines": 89,
+      "workdrive_lines": 89
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Interact/ActionDetachBattery.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "65daeff7b59a833287d1d30709fbfc56572727647c0fb566903e9c68835841ad",
+      "workdrive_sha256": "b9c6268ff8b9b099748fad96c04217cf6a64fadbecc28f73824f776c3dd21aba",
+      "installed_lines": 86,
+      "workdrive_lines": 100
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Interact/ActionHarvestCrops.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "5ca67151b67d6e92fc51546ec4167a988ef7d68afea3044e04482955bd9f1c4c",
+      "workdrive_sha256": "475b7b0408f08c9c80101610a4bb7a01cc37e1beadeffe4a8d19eeacb72fc5ad",
+      "installed_lines": 98,
+      "workdrive_lines": 98
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Interact/ActionPullOutPlug.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "7d45ece8913b389d374b2027fedca0d986ef3b4f0916e3d6f43c4f9d8ea44438",
+      "workdrive_sha256": "a2a98dd96092d6bf5e774715ac3959519a4f5039635cd520f17ff419289a0b87",
+      "installed_lines": 64,
+      "workdrive_lines": 63
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/Interact/ActionUnplugThisByCord.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "ff81a25471d939a9629461d9140e5ae92857aac41b5f370dcfa583933a72ec97",
+      "workdrive_sha256": "70b630774c9e6529973e495e11ad83fd8bc6b2a4262dee7787cdf71226b7c273",
+      "installed_lines": 63,
+      "workdrive_lines": 62
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/Actions/SingleUse/ActionAttachOnProxy.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "783380a01b5ec97ff5bb77bc4538179c9a62dac7df9e300054c97edd06c5932e",
+      "workdrive_sha256": "d1ed9ebbeca5f0a0512d45d85646a4f2616cf9a3fe309940baf293cefdf99d2f",
+      "installed_lines": 83,
+      "workdrive_lines": 78
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/ActionTargets.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "c10e9161ddfe25f0dee9b91499428c5336cbefb6a5be605815c6df6d4240c04c",
+      "workdrive_sha256": "2506bcd3dde984fe3c32d5ab2c78991a6a11ea8a3bc13aebee1896bf762c8a59",
+      "installed_lines": 873,
+      "workdrive_lines": 871
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/TargetConditionsComponents/CCTLiquid.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "06cafe6d381980a799b4bb695cc2801993558d88c3a36148935a8d86fefba6df",
+      "workdrive_sha256": "05698bbef8c3729d370e2957fb57bbc4ddcf32eb3ba638705377f7f765ab57ea",
+      "installed_lines": 325,
+      "workdrive_lines": 1114
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/TargetConditionsComponents/CCTLiquidFrameProbe.c",
+      "status": "ONLY_IN_INSTALLED_PBO",
+      "installed_sha256": "78cb86e166439902647c6ad29dc2ae5edd8bb3fdd4e9837e32c0d6f48483b351"
+    },
+    {
+      "path": "4_World/Classes/UserActionsComponent/TargetConditionsComponents/CCTLiquidSyntheticCursor.c",
+      "status": "ONLY_IN_INSTALLED_PBO",
+      "installed_sha256": "b0307e54ee8d12e0979cb3c07c8eb2e6145244a5a56d7427ef86dc9dbac60411"
+    },
+    {
+      "path": "4_World/Entities/Building/Wrecks/Wreck_Chinook.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "258fc08edb44884e6541342589baec25cb05d67feeb53a2273fd7b19e4733072",
+      "workdrive_sha256": "dbc329a229da7566c21ec201b9a84d74961aefe35b20d379742df59ed2c0f48c",
+      "installed_lines": 22,
+      "workdrive_lines": 24
+    },
+    {
+      "path": "4_World/Entities/Core/Inherited/InventoryItem.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "7609630ecac9c620b2503c321f8343dbe10b6dd872202a3850f4d874a2f9a39e",
+      "workdrive_sha256": "fb7167f3f2467e194d0b6ca086a25b98fc1d32a616b1dff50950b430b4140b7a",
+      "installed_lines": 1383,
+      "workdrive_lines": 1377
+    },
+    {
+      "path": "4_World/Entities/DayZAnimalImplement.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "07124e08e82f0a7d4db303dd299d3a4272340c3da12769a1ab74dbeef8263c1f",
+      "workdrive_sha256": "2747c299302e14919571720dedbfe6e32772d1ad05b1d5c938eccefa1bac55d1",
+      "installed_lines": 9,
+      "workdrive_lines": 8
+    },
+    {
+      "path": "4_World/Entities/DayZPlayerImplement.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "ca1685bde07ed7c5478d412ad4810cac9f7ea2a5042a6272e0595136f303f85e",
+      "workdrive_sha256": "90aaa932eff3844b77f33820a01ee191251e25c56fb4e47606df64e364162ef7",
+      "installed_lines": 4136,
+      "workdrive_lines": 4131
+    },
+    {
+      "path": "4_World/Entities/DayZPlayerImplementThrowing.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "104bfe4004c756c61250ac741eec615d22bba0b385ac564ddfe2517747e12acd",
+      "workdrive_sha256": "8acc4b87ff105d6077df5120e71bfd3b66864d1715f8a2a7a98703f052054f7a",
+      "installed_lines": 281,
+      "workdrive_lines": 264
+    },
+    {
+      "path": "4_World/Entities/Firearms/FSM/States/WeaponChambering.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "37ed0f90e375b5c6c596ae25232f942e8cbe83becd9f7e43506cb505902156f1",
+      "workdrive_sha256": "907375b52bb41a7e9fc03b100b52374c91642674fbfe9142a59f0b105371850e",
+      "installed_lines": 1370,
+      "workdrive_lines": 1363
+    },
+    {
+      "path": "4_World/Entities/Firearms/FSM/States/WeaponChamberingLooped.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "8f38f2db17e8344f98945ffa81754125307fc4fa039ac93dbf98497df739da6d",
+      "workdrive_sha256": "a6508b25c7d0859c59138e16d202600a60ea07980c966f9d79ff2f53c6ec87ea",
+      "installed_lines": 798,
+      "workdrive_lines": 798
+    },
+    {
+      "path": "4_World/Entities/Firearms/Weapon_Base.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "6dda896d14da3be9728eeb9ddb0b32e5fae195b3c5349832d86d4e4e2a224f4e",
+      "workdrive_sha256": "cb0aef960e6d6dacd386de728b039f4a0f8cde59ea215e48408d49e355074b14",
+      "installed_lines": 2311,
+      "workdrive_lines": 2283
+    },
+    {
+      "path": "4_World/Entities/Game/Super/Building.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "410e4fd91377e5d3adb3dc76b0aea527b5f66e444780e76f043037aa75ad7b3d",
+      "workdrive_sha256": "28cfac34f381108c2b9be91d57859aa012619d13b5e425f3b7636bc41a939e32",
+      "installed_lines": 505,
+      "workdrive_lines": 492
+    },
+    {
+      "path": "4_World/Entities/ItemBase/BaseBuildingBase.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "85eec91ca71f26a214caead82ff4bc9d6f07e1cdc20a06597a70a9ce5a1594e3",
+      "workdrive_sha256": "bef040be18eee43373816f8f746223f60fa7fccfa41955009343d78d198e06bc",
+      "installed_lines": 1322,
+      "workdrive_lines": 1305
+    },
+    {
+      "path": "4_World/Entities/ItemBase/Clothing/HelmetBase/Mich2001Helmet.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "ae8032fac41c39b963292b0402aca0e49dee5bf2459dc4e34bbf9121dea6538a",
+      "workdrive_sha256": "2c6d39f87bcb0e3b10c65244f58c7bb6a0288c32a6dea75136dbf2c76fb9db2e",
+      "installed_lines": 39,
+      "workdrive_lines": 31
+    },
+    {
+      "path": "4_World/Entities/ItemBase/Clothing/NVGHeadstrap.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "681ecec3c9e095d2e0d2495758ef351e933aabe45e72d145fa227db3c2c548cf",
+      "workdrive_sha256": "b13a8d961ecfba8a8add46e658374b6065d30f4650d19621411d12c2ab26513b",
+      "installed_lines": 36,
+      "workdrive_lines": 28
+    },
+    {
+      "path": "4_World/Entities/ItemBase/CodeLock.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "460f9fdbbc9ce4b47167e2b990ae27917f8a07b0974ce5775bcb39cfd01d51aa",
+      "workdrive_sha256": "5ef75942371d56f38b5367cff2a8bfa3c455b99d1c86e79da6a8a8be257f0ba3",
+      "installed_lines": 661,
+      "workdrive_lines": 657
+    },
+    {
+      "path": "4_World/Entities/ManBase/DayZPlayer/DayZPlayerMeleeFightLogic_LightHeavy.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "cd1a7076c154d427c1608efa5e032d2903f047b41ebafa95c765bfc6e4a250f6",
+      "workdrive_sha256": "f1f24a770b0a69b8768f7992fa7f9edfc222ad3823c6f5885c1a0ee2045dded0",
+      "installed_lines": 960,
+      "workdrive_lines": 960
+    },
+    {
+      "path": "4_World/Entities/ManBase/PlayerBase.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "21e93b9c8244f2ee43939d94a60fad5ea71ec28c96e558ee541988fd0d4cd0b4",
+      "workdrive_sha256": "3e931a7ea9912fa75632c3171b6bc18381e14b931feb92952015629e873e032e",
+      "installed_lines": 10154,
+      "workdrive_lines": 10144
+    },
+    {
+      "path": "4_World/Entities/Vehicles/BoatScript.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "25379c7ff9d2610240d3d231651550df1034b52e1c869671e06b45cb5127dc37",
+      "workdrive_sha256": "d6f84d8d470e37f44ee67d24443e2c9be17cfe70c0b4e5af33848159c630c876",
+      "installed_lines": 877,
+      "workdrive_lines": 909
+    },
+    {
+      "path": "4_World/Entities/Vehicles/CarScript.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "1eb657780569c66d12dddea6eee79dcc0944e08e4d392370adaa360a765bad31",
+      "workdrive_sha256": "02cd74b78d7910de1c8a6ae0646d5029bb5d3d8215baa6fa38b1c63a1e982daa",
+      "installed_lines": 2882,
+      "workdrive_lines": 2981
+    },
+    {
+      "path": "4_World/Entities/Vehicles/InheritedMotorbikes/Motorbike_01.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "a0f84d36773b84c80642d859563b7f4e02194d8f298f877ec476f9d24f7fc4fb",
+      "workdrive_sha256": "75baa5e11daab8715c1de38de0c108c1278894d09355c4a89918b19010dd2076",
+      "installed_lines": 168,
+      "workdrive_lines": 168
+    },
+    {
+      "path": "4_World/Entities/Vehicles/MotorbikeScript.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "5ed19c5a4d91a0d0c3deb6eece380a9d55dd6983fd01b74a62c46f926e573e8f",
+      "workdrive_sha256": "c44688010280752ccd44dfee52b2b0452d066668f46a1bf4bf79d294c9311d7c",
+      "installed_lines": 1669,
+      "workdrive_lines": 1780
+    },
+    {
+      "path": "4_World/Plugins/PluginBase/PluginAdminLog.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "f210918370989721f1ffbb241ece83d5413ec0ddc3f0be5f52bcb00f01eccdca",
+      "workdrive_sha256": "00bd2be670a0eb8f04765c1bf25c29dd3be4bd123fd819a0f43dbfe1aa098657",
+      "installed_lines": 483,
+      "workdrive_lines": 471
+    },
+    {
+      "path": "4_World/Plugins/PluginBase/PluginInventoryRepair.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "24171839b5ef27eccde6d1a75ac8d5eed677f308d066b6e96fba6a2c3cb225cb",
+      "workdrive_sha256": "80a36c12cefe11cda462f7a81b3cc019b2da7932a0a243dd3feada8e2f16ce1a",
+      "installed_lines": 196,
+      "workdrive_lines": 164
+    },
+    {
+      "path": "4_World/Static/MiscGameplayFunctions.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "71f061055e672f83dee7d975d6129bf69ae9cc1caa2f8797cffa76c3c73e74cd",
+      "workdrive_sha256": "40a02625fba5ac9dd28568e511d988f5ed5e91cdc0177af1a07c3a0f9097d4e2",
+      "installed_lines": 2116,
+      "workdrive_lines": 2105
+    },
+    {
+      "path": "4_World/Systems/Bot/BotStateMachineData.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "fc745e2a5bb0e20f49fe1e61e7506a34ac4ba0ab27f14f07d3394f66e37aba81",
+      "workdrive_sha256": "7907f088194b819050ce3a97554862601130653bd516e4765981afe159d41555",
+      "installed_lines": 20,
+      "workdrive_lines": 22
+    },
+    {
+      "path": "4_World/Systems/Bot/RoboclientUtils.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "47c73c968910865b19deb4d7f43fbcd4ece5154a3a197e749ad5820da9008153",
+      "workdrive_sha256": "1d6b50d2e6737f5c955f6555922b5f21b963f5c65399385f636d31887728999a",
+      "installed_lines": 7,
+      "workdrive_lines": 9
+    },
+    {
+      "path": "4_World/Systems/Inventory/DayZPlayerInventory.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "36180a2e5218cb4cee042333206124370ed21cc9f33e141625a71c3ba321dad2",
+      "workdrive_sha256": "c9083037bfaeaf01de8a9a05f40b877cb11c25e46b4a44fce2ab5c70d6599910",
+      "installed_lines": 5132,
+      "workdrive_lines": 5062
+    },
+    {
+      "path": "5_Mission/GUI/DigitalCodeLockUI.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "7de9bf9acbe80133c2d5d6f7667e5b53e1e24ca7aa613f1d9bfbde83fcd84740",
+      "workdrive_sha256": "bbf1a16a3121381553973356ac0864eab1aa9b5aef3e4d1a90f8b29bcf360164",
+      "installed_lines": 642,
+      "workdrive_lines": 635
+    },
+    {
+      "path": "5_Mission/GUI/InventoryNew/ContainedItems/ConstructionInfoIcons.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "b9c65edfd9a95f4da8eae40dae4852bd8e8c69d8798d6fe976f2778ccffa70a7",
+      "workdrive_sha256": "41673551f40e821dff00bd0d3bae5b2c3de4a90562bab4cdd73bf03e7aee17a5",
+      "installed_lines": 531,
+      "workdrive_lines": 393
+    },
+    {
+      "path": "5_Mission/GUI/InventoryNew/ContainedItems/GenericIcon.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "653d06fe783dacf6ae5a85adcebd159bbeab0420985e5d0bdb644996732dc88d",
+      "workdrive_sha256": "6a508b95f447722d853afdb612f5aaab60170badfd6faa13472ae276fb60d262",
+      "installed_lines": 79,
+      "workdrive_lines": 78
+    },
+    {
+      "path": "5_Mission/GUI/InventoryNew/ContainedItems/SlotsIconBase.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "5af1ad46ef76ec5e337b0c8aab80477a32ba95d3c178c36045525718af5700b3",
+      "workdrive_sha256": "880fd1e4ab2205337795f50aff8f9e357291fcc3efd7d026469d16f3dcea60cd",
+      "installed_lines": 772,
+      "workdrive_lines": 744
+    },
+    {
+      "path": "5_Mission/GUI/InventoryNew/Inherited/VicinityContainer.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "5a056e66f06da3b43ad9b99d7cb3f73c5c7831314d1ef27ebef6942a5189ca51",
+      "workdrive_sha256": "cc63987fdb085126dda2c7704f6079c33739d22f94c0d677bb5ebe25ed87c009",
+      "installed_lines": 740,
+      "workdrive_lines": 739
+    },
+    {
+      "path": "5_Mission/GUI/InventoryNew/Inherited/VicinitySlotsContainer.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "e6c83b1c5962d2ffe10a4f180e3025311b80e90f13ce608f91632ee3c9c22450",
+      "workdrive_sha256": "93933949943afaf0096398ac8af19586d3ceef45e0c866f5899b8645114343fe",
+      "installed_lines": 691,
+      "workdrive_lines": 686
+    },
+    {
+      "path": "5_Mission/mission/missionGameplay.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "2dd46186ad8c2ce9989bbdbb4f835dcee4cb9d13f3f7c56592b530386dffd1f6",
+      "workdrive_sha256": "3387b783b2f4481427486b4c68bf0cba1b46a6020eeecfad4dc72a0e09be735b",
+      "installed_lines": 1837,
+      "workdrive_lines": 1833
+    },
+    {
+      "path": "5_Mission/mission/missionServer.c",
+      "status": "CODE_TOKEN_DIFFERENCE",
+      "installed_sha256": "6ded8a9b8105062e045621f17dda09ca0a89ea93d08716ffc9975a38498138b8",
+      "workdrive_sha256": "8c6c37ca641ca0d912918665a0da580d7c2110b54fdf0223e6f2097dab8e2b58",
+      "installed_lines": 1088,
+      "workdrive_lines": 1059
+    }
+  ],
+  "classification_method": "Exact byte hash; then Enforce-like token comparison ignoring whitespace and // or /* */ comments. Token equality means comments/whitespace-only. This is a conservative lexical classifier, not a semantic compiler."
+}

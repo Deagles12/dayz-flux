@@ -71,3 +71,17 @@ def test_method_end_line_is_after_body():
     plain = next(m for m in pf.methods if m.name == "Plain")
     assert plain.end_line >= plain.line
     assert pf.lines[plain.line - 1].strip().startswith("void Plain")
+
+
+def test_rpc_and_event_handlers_are_not_frame_paths():
+    pf = parse_src("""
+    class A {
+        void OnRPC() { }
+        void OnEvent() { }
+        void Update(float timeslice) { }
+    };
+    """)
+    by_name = {method.name: method for method in pf.methods}
+    assert not by_name["OnRPC"].is_frame_path
+    assert not by_name["OnEvent"].is_frame_path
+    assert by_name["Update"].is_frame_path

@@ -1,0 +1,3539 @@
+{
+  "date": "2026-11-30",
+  "target_build": "1.30.164.423",
+  "source_root": "D:\\git\\dayz-flux\\build\\vanilla-1.30.164423\\scripts",
+  "input_finding_count": 57,
+  "bands": {
+    "P0": 14,
+    "P1": 43
+  },
+  "audit_status": "PARTIAL_STATIC_AUDIT_RUNTIME_AND_MANUAL_CALLER_SEMANTICS_INCOMPLETE",
+  "limitations": [
+    "The historical 18 P0 / 54 P1 inventory used a different WorkDrive source/rule set; this exact-build set is 14 P0 / 43 P1.",
+    "Textual references do not resolve virtual dispatch, event registration, external mods, or observed rates.",
+    "Method body hashes/spans prove which body was located, not that all callers were manually behavior-tested.",
+    "No EnProfiler or DayZ runtime was run; measured fields remain NOT_RUN."
+  ],
+  "findings": [
+    {
+      "id": "FLX-R003-279ecd",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "ActionSkinning",
+      "method": "SpawnItems",
+      "source": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionSkinning.c",
+      "reported_line": 274,
+      "source_method_body_found": true,
+      "method_body_sha256": "7896ed0f4d4e8cd5fe53a805085534a9a939e47e1eca65555bcb2caafa56448d",
+      "method_source_span": [
+        249,
+        371
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 3,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/ContaminatedArea/ContaminatedArea_Dynamic.c",
+          "line": 165,
+          "text": "SpawnItems();"
+        },
+        {
+          "file": "4_World/Classes/Recipes/RecipeBase.c",
+          "line": 532,
+          "text": "SpawnItems(m_IngredientsSorted, player,spawned_objects);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionSkinning.c",
+          "line": 76,
+          "text": "SpawnItems(action_data);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R010-b44baf",
+      "band": "P0",
+      "rule_id": "FLX-R010",
+      "class": "NotificationUI",
+      "method": "Update",
+      "source": "3_Game/Client/Notifications/NotificationUI.c",
+      "reported_line": 203,
+      "source_method_body_found": true,
+      "method_body_sha256": "9a158c2658d8663f1ed294eb8bd5e44b81f397df5079b61e385b7909a73b8dd5",
+      "method_source_span": [
+        177,
+        230
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 358,
+      "static_references_sample": [
+        {
+          "file": "2_GameLib/components/gameLibComponents.c",
+          "line": 263,
+          "text": "proto native SoundHandle Update();"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 1904,
+          "text": "loginQueue.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3041,
+          "text": "m_LoginTimeScreen.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3051,
+          "text": "NotificationSystem.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3054,
+          "text": "m_Notifications.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3124,
+          "text": "hud.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 65,
+          "text": "detail.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 66,
+          "text": "bottom_spacer.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 67,
+          "text": "notification.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 137,
+          "text": "m_VoiceContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 138,
+          "text": "m_NotificationContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 139,
+          "text": "m_Spacer.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 26,
+          "text": "m_root.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 27,
+          "text": "Content.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 50,
+          "text": "m_root.Update();"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Profile the active UI path; consider per-instance reference reuse or state-change gating only if measured, preserving UI behavior.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-ee4cbe",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "StaticConstructionMethods",
+      "method": "SpawnConstructionMaterialPilesEx",
+      "source": "4_World/Classes/ConstructionBase.c",
+      "reported_line": 2549,
+      "source_method_body_found": true,
+      "method_body_sha256": "264fcdcdbca463c74000c366135dde07ef6caab9f8779507403a747c94b1c8f7",
+      "method_source_span": [
+        2534,
+        2631
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 3,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/ConstructionBase.c",
+          "line": 1363,
+          "text": "StaticConstructionMethods.SpawnConstructionMaterialPilesEx(m_EntityParent,player,cfgPath,part_name,damagezone_name,isBase);"
+        },
+        {
+          "file": "4_World/Classes/ConstructionBase.c",
+          "line": 2636,
+          "text": "SpawnConstructionMaterialPilesEx(entity, player, cfg_path, main_part_name, damagezone_name, is_base);"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/TentBase/Shelter.c",
+          "line": 39,
+          "text": "StaticConstructionMethods.SpawnConstructionMaterialPilesEx(this, null, GetMaterialPath(), GetShelterVariant(), \"\", false, createdItemsFall);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-73f837",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "PluginConfigViewer",
+      "method": "GetConfigRecursive",
+      "source": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+      "reported_line": 182,
+      "source_method_body_found": true,
+      "method_body_sha256": "b16a01749ff5db3884b9c1b67a4beb71fac822e77118e95796a93b615f528885",
+      "method_source_span": [
+        153,
+        318
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 8,
+      "static_references_sample": [
+        {
+          "file": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+          "line": 153,
+          "text": "TStringArray GetConfigRecursive( string path, string name, string config_class_path, string config_class, local array<string> overridden, int depth = 0, local bool check_base_class_of_class = false )"
+        },
+        {
+          "file": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+          "line": 212,
+          "text": "TStringArray config1 = GetConfigRecursive( c_child_path, child_name, config_class_path, config_class, overridden_sub, depth + 1 );"
+        },
+        {
+          "file": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+          "line": 254,
+          "text": "TStringArray config2 = GetConfigRecursive( base_class_path, base_class, base_class_path, config_class, overridden_sub, depth + 1, true );"
+        },
+        {
+          "file": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+          "line": 259,
+          "text": "TStringArray config3 = GetConfigRecursive( base_class, base_class, base_class, config_class, overridden_sub, depth + 1, true );"
+        },
+        {
+          "file": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+          "line": 290,
+          "text": "TStringArray config4 = GetConfigRecursive( config_class + \" \" + full_path.Get(1), full_path.Get(1), config_class + \" \" + full_path.Get(1), config_class, overridden, depth );"
+        },
+        {
+          "file": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+          "line": 306,
+          "text": "TStringArray config5 = GetConfigRecursive( cc_base_child_path, class_base_class, cc_base_child_path, config_class, overridden, depth, true );"
+        },
+        {
+          "file": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+          "line": 311,
+          "text": "TStringArray config6 = GetConfigRecursive( class_base_class, class_base_class, class_base_class, config_class, overridden, depth, true );"
+        },
+        {
+          "file": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+          "line": 340,
+          "text": "TStringArray result = GetConfigRecursive( c_class_path, class_name, c_class_path, config_class, overridden );"
+        }
+      ],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-10e500",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "Weapon_Base",
+      "method": "GetWeightSpecialized",
+      "source": "4_World/Entities/Firearms/Weapon_Base.c",
+      "reported_line": 194,
+      "source_method_body_found": true,
+      "method_body_sha256": "cac1e822b4b2ed419ee7628b824a53e681967f7fe42d9784230f0ea7505d7343",
+      "method_source_span": [
+        173,
+        232
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 9,
+      "static_references_sample": [
+        {
+          "file": "3_Game/Entities/EntityAI.c",
+          "line": 3653,
+          "text": "//this method is not meant to be overriden, to adjust weight calculation for specific item type, override 'GetWeightSpecialized(bool forceRecalc = false)' instead"
+        },
+        {
+          "file": "3_Game/Entities/EntityAI.c",
+          "line": 3658,
+          "text": "m_WeightEx = GetWeightSpecialized(forceRecalc);"
+        },
+        {
+          "file": "4_World/Entities/ItemBase.c",
+          "line": 3535,
+          "text": "data2.SetCalcDetails(\"TIB2: \"+super.GetWeightSpecialized(forceRecalc)+\"(contents weight) + \" + GetConfigWeightModifiedDebugText() +\" + \" + GetCompEM().GetEnergy()+\"(energy) * \" + ConfigGetFloat(\"weightPerQuantityUnit\") +"
+        },
+        {
+          "file": "4_World/Entities/ItemBase.c",
+          "line": 3538,
+          "text": "return super.GetWeightSpecialized(forceRecalc) + (GetCompEM().GetEnergy() * ConfigGetFloat(\"weightPerQuantityUnit\")) + GetConfigWeightModified();"
+        },
+        {
+          "file": "4_World/Entities/ItemBase.c",
+          "line": 3546,
+          "text": "data3.SetCalcDetails(\"TIB3: \"+super.GetWeightSpecialized(forceRecalc)+\"(contents weight) + \" + GetConfigWeightModifiedDebugText() +\" + \" + GetQuantity()+\"(quantity) * \" + ConfigGetFloat(\"weightPerQuantityUnit\") +\"(weight"
+        },
+        {
+          "file": "4_World/Entities/ItemBase.c",
+          "line": 3549,
+          "text": "return super.GetWeightSpecialized(forceRecalc) + (GetQuantity() * ConfigGetFloat(\"weightPerQuantityUnit\")) + GetConfigWeightModified();"
+        },
+        {
+          "file": "4_World/Entities/ManBase/PlayerBase.c",
+          "line": 5392,
+          "text": "float totalWeight = super.GetWeightSpecialized(forceRecalc);"
+        },
+        {
+          "file": "4_World/Entities/ManBase/PlayerBase.c",
+          "line": 5402,
+          "text": "float itemInHandsWeight = totalWeight - super.GetWeightSpecialized(forceRecalc);"
+        },
+        {
+          "file": "4_World/Entities/ManBase/PlayerBase.c",
+          "line": 5404,
+          "text": "dta.SetCalcDetails(\"TMan: \" + (super.GetWeightSpecialized(forceRecalc)+ itemInHandsWeight) +\"(contents weight[includes item in hands])\");"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-43c554",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "Liquid",
+      "method": "GetLiquidConfigProperty",
+      "source": "4_World/Static/Liquid.c",
+      "reported_line": 300,
+      "source_method_body_found": true,
+      "method_body_sha256": "e66871dd7ffca4cfc7246a61b640033e8c1a1961848351f5ca697b0ed98ff855",
+      "method_source_span": [
+        286,
+        317
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 9,
+      "static_references_sample": [
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 340,
+          "text": "profile.m_Energy = Liquid.GetLiquidConfigProperty(liquid_type, \"energy\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 341,
+          "text": "profile.m_NutritionalIndex = Liquid.GetLiquidConfigProperty(liquid_type, \"nutritionalIndex\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 342,
+          "text": "profile.m_FullnessIndex = Liquid.GetLiquidConfigProperty(liquid_type, \"fullnessIndex\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 343,
+          "text": "profile.m_WaterContent = Liquid.GetLiquidConfigProperty(liquid_type, \"water\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 344,
+          "text": "profile.m_Toxicity = Liquid.GetLiquidConfigProperty(liquid_type, \"toxicity\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 345,
+          "text": "profile.m_Agents = Liquid.GetLiquidConfigProperty(liquid_type, \"agents\", true).ToInt();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 346,
+          "text": "profile.m_Digestibility = Liquid.GetLiquidConfigProperty(liquid_type, \"digestibility\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 347,
+          "text": "profile.m_AgentsPerDigest = Liquid.GetLiquidConfigProperty(liquid_type, \"agentsPerDigest\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 423,
+          "text": "return Liquid.GetLiquidConfigProperty(liquid_type, \"name\");"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R010-592c68",
+      "band": "P0",
+      "rule_id": "FLX-R010",
+      "class": "HandsPreview",
+      "method": "UpdateInterval",
+      "source": "5_Mission/GUI/InventoryNew/ContainedItems/HandsPreview.c",
+      "reported_line": 87,
+      "source_method_body_found": true,
+      "method_body_sha256": "179604cf82a5d878aa079c96e890d77b2c497e748b0dc9b10b8b49ca38fd50ff",
+      "method_source_span": [
+        77,
+        95
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 55,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/InventoryMenu.c",
+          "line": 25,
+          "text": "m_Inventory.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Attachments.c",
+          "line": 346,
+          "text": "icon.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Attachments.c",
+          "line": 367,
+          "text": "icon.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 763,
+          "text": "UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 1115,
+          "text": "m_LeftArea.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 1116,
+          "text": "m_RightArea.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 1117,
+          "text": "m_HandsArea.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 1118,
+          "text": "m_PlayerPreview.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 1251,
+          "text": "UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Areas/HandsArea.c",
+          "line": 64,
+          "text": "m_HandsContainer.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Areas/LeftArea.c",
+          "line": 229,
+          "text": "super.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Areas/RightArea.c",
+          "line": 177,
+          "text": "super.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Areas/RightArea.c",
+          "line": 178,
+          "text": "m_PlayerContainer.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/ContainedItems/ActionInfoGrids.c",
+          "line": 186,
+          "text": "toolIcon.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/ContainedItems/ActionInfoGrids.c",
+          "line": 202,
+          "text": "toolIcon.UpdateInterval();"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Profile the active UI path; consider per-instance reference reuse or state-change gating only if measured, preserving UI behavior.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R023-d698cb",
+      "band": "P0",
+      "rule_id": "FLX-R023",
+      "class": "MissionGameplay",
+      "method": "OnUpdate",
+      "source": "5_Mission/mission/missionGameplay.c",
+      "reported_line": 318,
+      "source_method_body_found": true,
+      "method_body_sha256": "507c17abe68bcf57462931cb810cc947e77bfad7ee6e9aa7c7e2650b3b06c7d0",
+      "method_source_span": [
+        287,
+        740
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 90,
+      "static_references_sample": [
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3013,
+          "text": "mission.OnUpdate(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3024,
+          "text": "SEffectManager.OnUpdate(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3037,
+          "text": "m_loading.OnUpdate(timeslice);"
+        },
+        {
+          "file": "3_Game/GUI/Spacers/HorizontalSpacer.c",
+          "line": 21,
+          "text": "gap.OnUpdate(c);"
+        },
+        {
+          "file": "3_Game/PPEManager/PPEManager.c",
+          "line": 295,
+          "text": "req.OnUpdate(timeslice);"
+        },
+        {
+          "file": "3_Game/PPEManager/PPEManager.c",
+          "line": 309,
+          "text": "mat_class.OnUpdate(timeslice,i);"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERContaminated.c",
+          "line": 30,
+          "text": "super.OnUpdate( delta );"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERDrowningEffect.c",
+          "line": 20,
+          "text": "super.OnUpdate(delta);"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERFlashbangEffects.c",
+          "line": 32,
+          "text": "super.OnUpdate(delta);"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERHMPGhosts.c",
+          "line": 62,
+          "text": "super.OnUpdate(delta);"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERSpooky.c",
+          "line": 30,
+          "text": "super.OnUpdate( delta );"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERUnconEffects.c",
+          "line": 51,
+          "text": "super.OnUpdate(delta);"
+        },
+        {
+          "file": "3_Game/Systems/FSMBase.c",
+          "line": 113,
+          "text": "* @brief\t\tif machine running, call OnUpdate() on current state"
+        },
+        {
+          "file": "3_Game/Systems/FSMBase.c",
+          "line": 118,
+          "text": "m_state.OnUpdate(dt);"
+        },
+        {
+          "file": "3_Game/Systems/HFSMBase.c",
+          "line": 157,
+          "text": "* @brief\tif machine running, call OnUpdate() on current state"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Profile the active UI path; consider per-instance reference reuse or state-change gating only if measured, preserving UI behavior.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-d8e8e4",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "Debug",
+      "method": "GetFiltredConfigClasses",
+      "source": "3_Game/tools/Debug.c",
+      "reported_line": 562,
+      "source_method_body_found": true,
+      "method_body_sha256": "ecd881b4e98bedfcd5a39f663e6552deafd8a629a0c80a57093e22d89f95f97e",
+      "method_source_span": [
+        548,
+        586
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 2,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/SceneEditorMenu.c",
+          "line": 1166,
+          "text": "m_ClClassesList = GetFiltredConfigClasses(m_ClWgtEbxFilter.GetText(), m_ClClassesList);"
+        },
+        {
+          "file": "5_Mission/GUI/SceneEditorMenu.c",
+          "line": 1210,
+          "text": "TStringArray GetFiltredConfigClasses( string search_string, TStringArray array_ret )"
+        }
+      ],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-913997",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "DayZPlayerImplement",
+      "method": "HandleView",
+      "source": "4_World/Entities/DayZPlayerImplement.c",
+      "reported_line": 2153,
+      "source_method_body_found": true,
+      "method_body_sha256": "d9a332d31002c9baa62b97b0cd35f84ff0a332b00d49ea502052f0b2a117220e",
+      "method_source_span": [
+        2018,
+        2250
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "4_World/Entities/DayZPlayerImplement.c",
+          "line": 2353,
+          "text": "HandleView();"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-6ef7e8",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "TerritoryFlag",
+      "method": "CanReceiveAttachment",
+      "source": "4_World/Entities/ItemBase/BaseBuildingBase/Totem.c",
+      "reported_line": 347,
+      "source_method_body_found": true,
+      "method_body_sha256": "a0cbcc5ee09a77917e802018bb2a74aebd3043a08694d773f14cbf2142502181",
+      "method_source_span": [
+        294,
+        360
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 35,
+      "static_references_sample": [
+        {
+          "file": "3_Game/Entities/EntityAI.c",
+          "line": 1467,
+          "text": "* @brief calls this->CanReceiveAttachment(attachment)"
+        },
+        {
+          "file": "4_World/Entities/ItemBase.c",
+          "line": 4196,
+          "text": "return super.CanReceiveAttachment(attachment, slotId);"
+        },
+        {
+          "file": "4_World/Entities/Creatures/Infected/ZombieBase.c",
+          "line": 1051,
+          "text": "return super.CanReceiveAttachment(attachment, slotId);"
+        },
+        {
+          "file": "4_World/Entities/Game/Super/Building.c",
+          "line": 312,
+          "text": "if (!super.CanReceiveAttachment(attachment, slotId))"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/BatteryCharger.c",
+          "line": 246,
+          "text": "if ( !super.CanReceiveAttachment(attachment, slotId) )"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Container_Base.c",
+          "line": 61,
+          "text": "return super.CanReceiveAttachment(attachment, slotId);"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/FenceKit.c",
+          "line": 5,
+          "text": "if ( !super.CanReceiveAttachment(attachment, slotId) )"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/PortableGasStove.c",
+          "line": 351,
+          "text": "return super.CanReceiveAttachment(attachment, slotId);"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/ShelterKit.c",
+          "line": 5,
+          "text": "if ( !super.CanReceiveAttachment(attachment, slotId) )"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/TentBase.c",
+          "line": 959,
+          "text": "return super.CanReceiveAttachment(attachment, slotId);"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Torch.c",
+          "line": 109,
+          "text": "return super.CanReceiveAttachment(attachment, slotId);"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/TotemKit.c",
+          "line": 20,
+          "text": "if ( !super.CanReceiveAttachment(attachment, slotId) )"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/TrapSpawnBase.c",
+          "line": 724,
+          "text": "super.CanReceiveAttachment( attachment, slotId );"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/VehicleBattery.c",
+          "line": 11,
+          "text": "return charger.CanReceiveAttachment(this, InventorySlots.INVALID);"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/VehicleBattery.c",
+          "line": 30,
+          "text": "return super.CanReceiveAttachment(attachment, slotId);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-1f3e4c",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "FireplaceBase",
+      "method": "CalcAndSetTotalEnergy",
+      "source": "4_World/Entities/ItemBase/FireplaceBase.c",
+      "reported_line": 2643,
+      "source_method_body_found": true,
+      "method_body_sha256": "ec8551c5ae962c94167e944442d6f81b8f8832697299a489fe6b8eef323a682b",
+      "method_source_span": [
+        2631,
+        2667
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "4_World/Entities/ItemBase/FireplaceBase.c",
+          "line": 260,
+          "text": "CalcAndSetTotalEnergy();"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-c143aa",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "Attachments",
+      "method": "GetItemSlots",
+      "source": "5_Mission/GUI/InventoryNew/Attachments.c",
+      "reported_line": 580,
+      "source_method_body_found": true,
+      "method_body_sha256": "a0db183d1fcd0f9203de4e3abc462cd92b50cfbfe62c67c331910452e2423ea3",
+      "method_source_span": [
+        564,
+        595
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 2,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/InventoryNew/Attachments.c",
+          "line": 22,
+          "text": "m_AttachmentSlotNames\t\t= GetItemSlots( entity );"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Attachments.c",
+          "line": 564,
+          "text": "array<string> GetItemSlots( EntityAI e )"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-db4caf",
+      "band": "P0",
+      "rule_id": "FLX-R003",
+      "class": "SceneEditorMenu",
+      "method": "GetFiltredConfigClasses",
+      "source": "5_Mission/GUI/SceneEditorMenu.c",
+      "reported_line": 1225,
+      "source_method_body_found": true,
+      "method_body_sha256": "835ecefc27a0c64e25c77cd1b6398273ea271ae396481564014a3df7531a3109",
+      "method_source_span": [
+        1210,
+        1248
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 2,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/SceneEditorMenu.c",
+          "line": 1166,
+          "text": "m_ClClassesList = GetFiltredConfigClasses(m_ClWgtEbxFilter.GetText(), m_ClClassesList);"
+        },
+        {
+          "file": "5_Mission/GUI/SceneEditorMenu.c",
+          "line": 1210,
+          "text": "TStringArray GetFiltredConfigClasses( string search_string, TStringArray array_ret )"
+        }
+      ],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-247171",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "Attachments",
+      "method": "UpdateInterval",
+      "source": "5_Mission/GUI/InventoryNew/Attachments.c",
+      "reported_line": 386,
+      "source_method_body_found": true,
+      "method_body_sha256": "f3307735c55acf12cdebe983e03c909a4255af7d4b4dd8d71adad447c7be137c",
+      "method_source_span": [
+        322,
+        410
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 55,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/InventoryMenu.c",
+          "line": 25,
+          "text": "m_Inventory.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Attachments.c",
+          "line": 346,
+          "text": "icon.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Attachments.c",
+          "line": 367,
+          "text": "icon.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 763,
+          "text": "UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 1115,
+          "text": "m_LeftArea.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 1116,
+          "text": "m_RightArea.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 1117,
+          "text": "m_HandsArea.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 1118,
+          "text": "m_PlayerPreview.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inventory.c",
+          "line": 1251,
+          "text": "UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Areas/HandsArea.c",
+          "line": 64,
+          "text": "m_HandsContainer.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Areas/LeftArea.c",
+          "line": 229,
+          "text": "super.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Areas/RightArea.c",
+          "line": 177,
+          "text": "super.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Areas/RightArea.c",
+          "line": 178,
+          "text": "m_PlayerContainer.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/ContainedItems/ActionInfoGrids.c",
+          "line": 186,
+          "text": "toolIcon.UpdateInterval();"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/ContainedItems/ActionInfoGrids.c",
+          "line": 202,
+          "text": "toolIcon.UpdateInterval();"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R010-a68fb6",
+      "band": "P1",
+      "rule_id": "FLX-R010",
+      "class": "InGameMenuXbox",
+      "method": "Update",
+      "source": "5_Mission/GUI/InGameMenuXbox.c",
+      "reported_line": 566,
+      "source_method_body_found": true,
+      "method_body_sha256": "f396536d49981175cd06836aa68588e3710da17218632c0641237c8724b2cc5f",
+      "method_source_span": [
+        549,
+        594
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 358,
+      "static_references_sample": [
+        {
+          "file": "2_GameLib/components/gameLibComponents.c",
+          "line": 263,
+          "text": "proto native SoundHandle Update();"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 1904,
+          "text": "loginQueue.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3041,
+          "text": "m_LoginTimeScreen.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3051,
+          "text": "NotificationSystem.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3054,
+          "text": "m_Notifications.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3124,
+          "text": "hud.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 65,
+          "text": "detail.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 66,
+          "text": "bottom_spacer.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 67,
+          "text": "notification.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 137,
+          "text": "m_VoiceContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 138,
+          "text": "m_NotificationContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 139,
+          "text": "m_Spacer.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 26,
+          "text": "m_root.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 27,
+          "text": "Content.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 50,
+          "text": "m_root.Update();"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Profile the active UI path; consider per-instance reference reuse or state-change gating only if measured, preserving UI behavior.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R010-b58aa2",
+      "band": "P1",
+      "rule_id": "FLX-R010",
+      "class": "IngameHudHeatBuffer",
+      "method": "Update",
+      "source": "5_Mission/GUI/IngameHudHeatBuffer.c",
+      "reported_line": 89,
+      "source_method_body_found": true,
+      "method_body_sha256": "02662161ea4a064f43252bfbe4cae42e7da517c1527d7b47855e9056e78ca1e5",
+      "method_source_span": [
+        64,
+        236
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 358,
+      "static_references_sample": [
+        {
+          "file": "2_GameLib/components/gameLibComponents.c",
+          "line": 263,
+          "text": "proto native SoundHandle Update();"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 1904,
+          "text": "loginQueue.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3041,
+          "text": "m_LoginTimeScreen.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3051,
+          "text": "NotificationSystem.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3054,
+          "text": "m_Notifications.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3124,
+          "text": "hud.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 65,
+          "text": "detail.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 66,
+          "text": "bottom_spacer.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 67,
+          "text": "notification.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 137,
+          "text": "m_VoiceContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 138,
+          "text": "m_NotificationContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 139,
+          "text": "m_Spacer.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 26,
+          "text": "m_root.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 27,
+          "text": "Content.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 50,
+          "text": "m_root.Update();"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Profile the active UI path; consider per-instance reference reuse or state-change gating only if measured, preserving UI behavior.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R016-201154",
+      "band": "P1",
+      "rule_id": "FLX-R016",
+      "class": "CameraToolsMenu",
+      "method": "Update",
+      "source": "5_Mission/GUI/CameraTools/CameraToolsMenu.c",
+      "reported_line": 635,
+      "source_method_body_found": true,
+      "method_body_sha256": "cd9fe7670e691268d53d3e2276ffb4443760eaba7acdda5c1816627f6c6cea03",
+      "method_source_span": [
+        565,
+        717
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 358,
+      "static_references_sample": [
+        {
+          "file": "2_GameLib/components/gameLibComponents.c",
+          "line": 263,
+          "text": "proto native SoundHandle Update();"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 1904,
+          "text": "loginQueue.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3041,
+          "text": "m_LoginTimeScreen.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3051,
+          "text": "NotificationSystem.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3054,
+          "text": "m_Notifications.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3124,
+          "text": "hud.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 65,
+          "text": "detail.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 66,
+          "text": "bottom_spacer.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 67,
+          "text": "notification.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 137,
+          "text": "m_VoiceContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 138,
+          "text": "m_NotificationContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 139,
+          "text": "m_Spacer.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 26,
+          "text": "m_root.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 27,
+          "text": "Content.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 50,
+          "text": "m_root.Update();"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-79d048",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "DamageSystem",
+      "method": "GetDamageZoneMap",
+      "source": "3_Game/DamageSystem.c",
+      "reported_line": 66,
+      "source_method_body_found": true,
+      "method_body_sha256": "de5f550b111a749944b0fe538f68164493d58695c215ec6e70b6949f232799ad",
+      "method_source_span": [
+        27,
+        73
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 2,
+      "static_references_sample": [
+        {
+          "file": "3_Game/DamageSystem.c",
+          "line": 141,
+          "text": "DamageSystem.GetDamageZoneMap(entity, zonesMap);"
+        },
+        {
+          "file": "3_Game/Entities/EntityAI.c",
+          "line": 388,
+          "text": "DamageSystem.GetDamageZoneMap(this,m_DamageZoneMap);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-ecdf50",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "RecipeBase",
+      "method": "SpawnItems",
+      "source": "4_World/Classes/Recipes/RecipeBase.c",
+      "reported_line": 227,
+      "source_method_body_found": true,
+      "method_body_sha256": "54dfc11e98fdcffc38b8c5fb197307964a96339afb8db474d4a76bec16882a5b",
+      "method_source_span": [
+        215,
+        265
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 3,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/ContaminatedArea/ContaminatedArea_Dynamic.c",
+          "line": 165,
+          "text": "SpawnItems();"
+        },
+        {
+          "file": "4_World/Classes/Recipes/RecipeBase.c",
+          "line": 532,
+          "text": "SpawnItems(m_IngredientsSorted, player,spawned_objects);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionSkinning.c",
+          "line": 76,
+          "text": "SpawnItems(action_data);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-bf36dd",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "ActionRepairTent",
+      "method": "RepairDamageTransfer",
+      "source": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionRepairTent.c",
+      "reported_line": 167,
+      "source_method_body_found": true,
+      "method_body_sha256": "d7bbddc0cf6b6e743120898e4ffbb099776982c166e7d3d54027b7632af2d4b7",
+      "method_source_span": [
+        155,
+        179
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionRepairTent.c",
+          "line": 104,
+          "text": "RepairDamageTransfer(action_data.m_Player,action_data.m_MainItem,tent,m_SpecialtyWeight,damageZone);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-7c4c1e",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "ActionUnpackBox",
+      "method": "OnFinishProgressServer",
+      "source": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionUnpackBox.c",
+      "reported_line": 53,
+      "source_method_body_found": true,
+      "method_body_sha256": "2873b97c9a9ae830199cd0ac5a8eb4b2f8b569b7a250e9da094ace5352b66cbe",
+      "method_source_span": [
+        36,
+        67
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 18,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/ActionContinuousBase.c",
+          "line": 257,
+          "text": "OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionActivateTrap.c",
+          "line": 133,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionArmExplosive.c",
+          "line": 78,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionEatCereal.c",
+          "line": 6,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionFertilizeSlot.c",
+          "line": 68,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionFoldBaseBuildingObject.c",
+          "line": 58,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionLightItemOnFireWithBlowtorch.c",
+          "line": 77,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionRepairBoatEngine.c",
+          "line": 76,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionRepairCarEngineWithBlowtorch.c",
+          "line": 33,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionRepairItemWithBlowtorch.c",
+          "line": 47,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionRepairMotorbikeEngineWithBlowtorch.c",
+          "line": 36,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionSkinning.c",
+          "line": 65,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionTurnValveUndergroundReservoir.c",
+          "line": 59,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionWashHeadItemContinuous.c",
+          "line": 46,
+          "text": "super.OnFinishProgressServer(action_data);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionWashHeadWettingClothesBase.c",
+          "line": 51,
+          "text": "super.OnFinishProgressServer(action_data);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-58e54b",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "Barrel_ColorBase",
+      "method": "TanPelts",
+      "source": "4_World/Entities/ItemBase/Barrel_ColorBase.c",
+      "reported_line": 277,
+      "source_method_body_found": true,
+      "method_body_sha256": "5c7195be19b2b74e4c7d2db9b286e84c100958d5264e9a73fe0dfd2096d90c2e",
+      "method_source_span": [
+        264,
+        301
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "4_World/Entities/ItemBase/Barrel_ColorBase.c",
+          "line": 185,
+          "text": "TanPelts(ingredient, player);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-80cd67",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "UniversalLight",
+      "method": "CanPutAsAttachment",
+      "source": "4_World/Entities/ItemBase/Switchable_Base/UniversalLight.c",
+      "reported_line": 40,
+      "source_method_body_found": true,
+      "method_body_sha256": "ce0fdc1afc40b63aee5c6b1d65bfefa1e57ebd792996de9a47f5d07f3319283d",
+      "method_source_span": [
+        25,
+        45
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 40,
+      "static_references_sample": [
+        {
+          "file": "3_Game/Entities/EntityAI.c",
+          "line": 1490,
+          "text": "* @brief\tcalls this->CanPutAsAttachment(parent)"
+        },
+        {
+          "file": "4_World/Entities/ItemBase.c",
+          "line": 4156,
+          "text": "if (!super.CanPutAsAttachment(parent))"
+        },
+        {
+          "file": "4_World/Entities/Core/Inherited/InventoryItem.c",
+          "line": 336,
+          "text": "if (!super.CanPutAsAttachment(parent))"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/MetalWire.c",
+          "line": 15,
+          "text": "if (!super.CanPutAsAttachment(parent))"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Rag.c",
+          "line": 21,
+          "text": "if (!super.CanPutAsAttachment(parent))"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/VehicleBattery.c",
+          "line": 5,
+          "text": "if (!super.CanPutAsAttachment(parent))"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Bark_ColorBase/Bark_Birch.c",
+          "line": 5,
+          "text": "if(!super.CanPutAsAttachment(parent)) {return false;}"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Bark_ColorBase/Bark_Oak.c",
+          "line": 5,
+          "text": "if(!super.CanPutAsAttachment(parent)) {return false;}"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Bark_ColorBase/Bark_Palm.c",
+          "line": 5,
+          "text": "if(!super.CanPutAsAttachment(parent)) {return false;}"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Clothing/Armband_ColorBase.c",
+          "line": 15,
+          "text": "if(!super.CanPutAsAttachment(parent)) {return false;}"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Clothing/HoxtonMask.c",
+          "line": 5,
+          "text": "if(!super.CanPutAsAttachment(parent)) {return false;}"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Clothing/LeatherHat_ColorBase.c",
+          "line": 5,
+          "text": "if(!super.CanPutAsAttachment(parent)) {return false;}"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Edible_Base/DisinfectantSpray.c",
+          "line": 13,
+          "text": "if (!super.CanPutAsAttachment(parent))"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Edible_Base/Guts.c",
+          "line": 5,
+          "text": "if(!super.CanPutAsAttachment(parent)) {return false;}"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/Edible_Base/SmallGuts.c",
+          "line": 5,
+          "text": "if(!super.CanPutAsAttachment(parent)) {return false;}"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-9928d8",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "SelectionTranslation",
+      "method": "SearchAndTranslate",
+      "source": "4_World/Entities/ManBase/BodyParts/Head.c",
+      "reported_line": 131,
+      "source_method_body_found": true,
+      "method_body_sha256": "8f575388d2b901337ceb10279c0da21b5154acfa0040de6e99165fdefe418456",
+      "method_source_span": [
+        117,
+        141
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 4,
+      "static_references_sample": [
+        {
+          "file": "4_World/Entities/ManBase/BodyParts/Head.c",
+          "line": 94,
+          "text": "SearchAndTranslate(path,idx);"
+        },
+        {
+          "file": "4_World/Entities/ManBase/BodyParts/Head.c",
+          "line": 97,
+          "text": "SearchAndTranslate(path,idx);"
+        },
+        {
+          "file": "4_World/Entities/ManBase/BodyParts/Head.c",
+          "line": 100,
+          "text": "SearchAndTranslate(path,idx);"
+        },
+        {
+          "file": "4_World/Entities/ManBase/BodyParts/Head.c",
+          "line": 108,
+          "text": "SearchAndTranslate(path,idx);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-93c64e",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "VehicleLightsComponent",
+      "method": "SetSelectionMaterial",
+      "source": "4_World/Entities/Vehicles/Components/VehicleLightsComponent.c",
+      "reported_line": 77,
+      "source_method_body_found": true,
+      "method_body_sha256": "9f32040ac6f3bc6bf9a8aa37bbd8285994fb4cd4363c1891a1a8590a23e7153f",
+      "method_source_span": [
+        66,
+        81
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 54,
+      "static_references_sample": [
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1889,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"DashboardOn\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1894,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"TailLeftOnly\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1895,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"FrontLeftOn\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1896,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"FrontRightOff\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1899,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"TailRightOnly\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1900,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"FrontLeftOff\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1901,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"FrontRightOn\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1904,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"TailOn\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1905,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"FrontLeftOn\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1906,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"FrontRightOn\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1909,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"FrontLeftOff\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1910,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"FrontRightOff\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1917,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"TailOff\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1918,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"DashboardOff\");"
+        },
+        {
+          "file": "4_World/Entities/Vehicles/CarScript.c",
+          "line": 1919,
+          "text": "m_LightsComponent.SetSelectionMaterial(\"FrontLeftOff\");"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-816e78",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "TreeEffecter",
+      "method": "OnVariablesSynchronized",
+      "source": "4_World/Entities/WoodBase.c",
+      "reported_line": 326,
+      "source_method_body_found": true,
+      "method_body_sha256": "5e1259aee0ee2155f331799136ceedf6f7c2f2ffaf3e44eb2510ab8fecbf551e",
+      "method_source_span": [
+        301,
+        398
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 56,
+      "static_references_sample": [
+        {
+          "file": "3_Game/EffectManager.c",
+          "line": 765,
+          "text": "OnVariablesSynchronized();"
+        },
+        {
+          "file": "3_Game/tools/Component/ComponentEnergyManager.c",
+          "line": 395,
+          "text": "if ( !g_Game.IsServer()  &&  g_Game.IsMultiplayer()/*  &&  CanSwitchOn() */) // I want the CanSwitchOn() check, but when it's here, the OnSwitchOn() event is never called on client-side due to engine's synchronization sy"
+        },
+        {
+          "file": "4_World/Classes/BunkerBroadcastProxy.c",
+          "line": 46,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Classes/ContaminatedArea/ContaminatedArea_Dynamic.c",
+          "line": 96,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Classes/ContaminatedArea/ContaminatedArea_DynamicBase.c",
+          "line": 124,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Entities/DayZPlayerImplement.c",
+          "line": 605,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Entities/GardenBase.c",
+          "line": 99,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Entities/ItemBase.c",
+          "line": 3292,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Entities/ManBase.c",
+          "line": 18,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Entities/Building/Specific/AnniversaryMusicSource.c",
+          "line": 48,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Entities/Building/Specific/AnniversarySpotLight.c",
+          "line": 18,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Entities/Building/Underground/Land_WarheadStorage_Main.c",
+          "line": 430,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Entities/Building/Underground/Land_WarheadStorage_PowerStation.c",
+          "line": 38,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Entities/Building/Underground/Entrance/Land_Underground_Entrance.c",
+          "line": 260,
+          "text": "super.OnVariablesSynchronized();"
+        },
+        {
+          "file": "4_World/Entities/Building/Underground/Water/Land_Underground_WaterReservoir.c",
+          "line": 321,
+          "text": "super.OnVariablesSynchronized();"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-50588b",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "PluginConfigViewer",
+      "method": "ContainsFirstClass",
+      "source": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+      "reported_line": 133,
+      "source_method_body_found": true,
+      "method_body_sha256": "ce128a6f29816bb1aa6ef34ea7fe16fada19c51270b768ac005eaad8f3f46805",
+      "method_source_span": [
+        114,
+        151
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 2,
+      "static_references_sample": [
+        {
+          "file": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+          "line": 94,
+          "text": "if ( ContainsFirstClass(config_class_path, class_path) )"
+        },
+        {
+          "file": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+          "line": 149,
+          "text": "return ContainsFirstClass( config_class_path + \" \" + name, new_name );"
+        }
+      ],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-3cff86",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "PluginConfigViewer",
+      "method": "GetBaseClasses",
+      "source": "4_World/Plugins/PluginBase/PluginConfigViewer.c",
+      "reported_line": 548,
+      "source_method_body_found": true,
+      "method_body_sha256": "86e8abdc2f9965a44ec3bfb41980125b16568e79b5580778bfa9e69d2793bc2c",
+      "method_source_span": [
+        538,
+        574
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/ScriptConsoleConfigTab.c",
+          "line": 92,
+          "text": "m_ClassPath.SetText(m_ModuleConfigViewer.GetBaseClasses(m_ConfigData.param4, m_ConfigData.param2));"
+        }
+      ],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-f16da7",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "PlayerContainer",
+      "method": "SetPlayer",
+      "source": "5_Mission/GUI/InventoryNew/Inherited/PlayerContainer.c",
+      "reported_line": 698,
+      "source_method_body_found": true,
+      "method_body_sha256": "9a3d2f8ac1b240c405eb75f04541359a0696e763426f93b168cacb1341625de2",
+      "method_source_span": [
+        661,
+        705
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 11,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/PlayerStats/PlayerStatsPCO.c",
+          "line": 24,
+          "text": "pco.SetPlayer(m_Player);"
+        },
+        {
+          "file": "4_World/Classes/PlayerStats/PlayerStatsPCO.c",
+          "line": 87,
+          "text": "stat.SetPlayer(m_Player);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionViewBinoculars.c",
+          "line": 45,
+          "text": "opticBase.SetPlayer(player);"
+        },
+        {
+          "file": "4_World/Classes/UserActionsComponent/Actions/Continuous/ActionViewBinoculars.c",
+          "line": 67,
+          "text": "opticBase.SetPlayer(null);"
+        },
+        {
+          "file": "4_World/Entities/Core/Inherited/InventoryItem.c",
+          "line": 1032,
+          "text": "nvgAttachment.SetPlayer(player);"
+        },
+        {
+          "file": "4_World/Entities/Core/Inherited/InventoryItem.c",
+          "line": 1047,
+          "text": "nvgAttachment.SetPlayer(null);"
+        },
+        {
+          "file": "4_World/Entities/Core/Inherited/InventoryItem.c",
+          "line": 1061,
+          "text": "nvgAttachment.SetPlayer(player);"
+        },
+        {
+          "file": "4_World/Entities/ItemBase/NVGoggles.c",
+          "line": 65,
+          "text": "SetPlayer(null);"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/PlayerPreview.c",
+          "line": 19,
+          "text": "m_CharacterPanelWidget.SetPlayer( g_Game.GetPlayer() );"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Areas/RightArea.c",
+          "line": 26,
+          "text": "m_PlayerContainer.SetPlayer(PlayerBase.Cast(g_Game.GetPlayer()));"
+        },
+        {
+          "file": "5_Mission/GUI/InventoryNew/Inherited/VicinityContainer.c",
+          "line": 509,
+          "text": "plyr_cnt.SetPlayer( PlayerBase.Cast( entity ) );"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-da59ba",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "OptionSelectorMultistateCharacterMenu",
+      "method": "InheritsFrom",
+      "source": "5_Mission/GUI/NewUI/OptionSelectorMultistate.c",
+      "reported_line": 210,
+      "source_method_body_found": true,
+      "method_body_sha256": "f74223a41c3d5785fb0f418624b4188222e925bc65cb83a77e499c6846175597",
+      "method_source_span": [
+        206,
+        219
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 4,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/NewUI/OptionSelectorMultistate.c",
+          "line": 185,
+          "text": "if (InheritsFrom(class_name, \"Clothing_Base\"))"
+        },
+        {
+          "file": "5_Mission/GUI/NewUI/OptionSelectorMultistate.c",
+          "line": 189,
+          "text": "else if (InheritsFrom(class_name,\"SurvivorBase\"))"
+        },
+        {
+          "file": "5_Mission/GUI/NewUI/OptionSelectorMultistate.c",
+          "line": 191,
+          "text": "if (InheritsFrom(class_name,\"SurvivorMale_Base\"))"
+        },
+        {
+          "file": "5_Mission/GUI/NewUI/OptionSelectorMultistate.c",
+          "line": 195,
+          "text": "else if (InheritsFrom(class_name,\"SurvivorFemale_Base\"))"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-d229fd",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "ScriptConsoleSoundsTab",
+      "method": "ChangeFilter",
+      "source": "5_Mission/GUI/ScriptConsoleSoundsTab.c",
+      "reported_line": 189,
+      "source_method_body_found": true,
+      "method_body_sha256": "68dcd99ebd07ce1bfc70291cf55feb36c758fe6753217ab2a59d635e028cde28",
+      "method_source_span": [
+        174,
+        249
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 2,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/ScriptConsoleItemsTab.c",
+          "line": 1574,
+          "text": "ChangeFilter(m_ObjectsTextListbox, m_ObjectFilter, m_CategoryMask);"
+        },
+        {
+          "file": "5_Mission/GUI/ScriptConsoleSoundsTab.c",
+          "line": 460,
+          "text": "ChangeFilter(GetSoundClasses(), m_SoundsTextListbox, m_SoundFilter, 0,true);"
+        }
+      ],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-c75fbb",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "IngameHud",
+      "method": "RefreshPlayerTags",
+      "source": "5_Mission/GUI/IngameHud.c",
+      "reported_line": 1073,
+      "source_method_body_found": true,
+      "method_body_sha256": "e9c7901c9983038db8599100b89820530f7cc5b143d8df2b6234581da64c9c3c",
+      "method_source_span": [
+        1059,
+        1097
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/IngameHud.c",
+          "line": 1215,
+          "text": "RefreshPlayerTags();"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R006-bc23b8",
+      "band": "P1",
+      "rule_id": "FLX-R006",
+      "class": "Environment",
+      "method": "BodyPartHeatProperties",
+      "source": "4_World/Classes/Environment/Environment.c",
+      "reported_line": 1686,
+      "source_method_body_found": true,
+      "method_body_sha256": "a20c2cf7465524296763e6401e5aafa06f2eb8e00e8473e78c5445ed75b51f29",
+      "method_source_span": [
+        1676,
+        1735
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 11,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1274,
+          "text": "BodyPartHeatProperties(InventorySlots.HEADGEAR, GameConstants.ENVIRO_HEATCOMFORT_HEADGEAR_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1276,
+          "text": "BodyPartHeatProperties(InventorySlots.MASK, GameConstants.ENVIRO_HEATCOMFORT_MASK_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1278,
+          "text": "BodyPartHeatProperties(InventorySlots.VEST, GameConstants.ENVIRO_HEATCOMFORT_VEST_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1280,
+          "text": "BodyPartHeatProperties(InventorySlots.BODY, GameConstants.ENVIRO_HEATCOMFORT_BODY_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1282,
+          "text": "BodyPartHeatProperties(InventorySlots.BACK, GameConstants.ENVIRO_HEATCOMFORT_BACK_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1284,
+          "text": "BodyPartHeatProperties(InventorySlots.GLOVES, GameConstants.ENVIRO_HEATCOMFORT_GLOVES_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1286,
+          "text": "BodyPartHeatProperties(InventorySlots.LEGS, GameConstants.ENVIRO_HEATCOMFORT_LEGS_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1288,
+          "text": "BodyPartHeatProperties(InventorySlots.FEET, GameConstants.ENVIRO_HEATCOMFORT_FEET_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1290,
+          "text": "BodyPartHeatProperties(InventorySlots.HIPS, GameConstants.ENVIRO_HEATCOMFORT_HIPS_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1686,
+          "text": "LogItemHeat(string.Format(\"BodyPartHeatProperties (%1)\", EnumTools.EnumToString(InventorySlots, pBodyPartId)));"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 2132,
+          "text": "LogItemHeat(string.Format(\"BodyPartHeatProperties (%1)\", EnumTools.EnumToString(InventorySlots, pBodyPartIds[0])));"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check allocation lifetime/loop count; avoid pooling unless allocation profile proves it and ownership is safe.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-fe8916",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "EntityAI",
+      "method": "InitLegacySlotExclusionValuesDerived",
+      "source": "3_Game/Entities/EntityAI.c",
+      "reported_line": 4441,
+      "source_method_body_found": true,
+      "method_body_sha256": "da379d3dea615b53614ffd12b1ec4af77be51034b7ec6a36688524b35448b02c",
+      "method_source_span": [
+        4426,
+        4508
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "3_Game/Entities/EntityAI.c",
+          "line": 4340,
+          "text": "InitLegacySlotExclusionValuesDerived();"
+        }
+      ],
+      "static_frequency_classification": "ANALYZER_COLD_PATH; verify lifecycle before considering runtime optimization",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R006-3447c3",
+      "band": "P1",
+      "rule_id": "FLX-R006",
+      "class": "ScriptConsoleItemsTab",
+      "method": "ListItemRelatedActions",
+      "source": "5_Mission/GUI/ScriptConsoleItemsTab.c",
+      "reported_line": 1592,
+      "source_method_body_found": true,
+      "method_body_sha256": "755335fabb7a3ad5f7ff6cdfd7660488ee3b45f90f5d3ad66b2ecadb7b6bd92f",
+      "method_source_span": [
+        1577,
+        1664
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/ScriptConsoleItemsTab.c",
+          "line": 1424,
+          "text": "return ListItemRelatedActions();"
+        }
+      ],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check allocation lifetime/loop count; avoid pooling unless allocation profile proves it and ownership is safe.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R004-1847a0",
+      "band": "P1",
+      "rule_id": "FLX-R004",
+      "class": "Bot",
+      "method": "GetStateMachines",
+      "source": "4_World/Systems/Bot/Bot.c",
+      "reported_line": 127,
+      "source_method_body_found": true,
+      "method_body_sha256": "e6cad2a20bd21706414ec5f8561575ebba2e6848b41e520771349a53a9a39a25",
+      "method_source_span": [
+        120,
+        177
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 2,
+      "static_references_sample": [
+        {
+          "file": "4_World/Systems/Bot/Bot.c",
+          "line": 83,
+          "text": "GetStateMachines();"
+        },
+        {
+          "file": "4_World/Systems/Bot/Bot.c",
+          "line": 123,
+          "text": "RoboclientUtils.GetStateMachines(stateMachinesData);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check allocation lifetime/loop count; avoid pooling unless allocation profile proves it and ownership is safe.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R006-c2054a",
+      "band": "P1",
+      "rule_id": "FLX-R006",
+      "class": "Transport",
+      "method": "CheckContactCache",
+      "source": "3_Game/Vehicles/Transport.c",
+      "reported_line": 813,
+      "source_method_body_found": true,
+      "method_body_sha256": "749d3f83610d6be6a11844a265f24e6d079e9e528b4eb86a0b1a4ae84ed28555",
+      "method_source_span": [
+        748,
+        849
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 0,
+      "static_references_sample": [],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check allocation lifetime/loop count; avoid pooling unless allocation profile proves it and ownership is safe.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R006-f5b336",
+      "band": "P1",
+      "rule_id": "FLX-R006",
+      "class": "BunkerBroadcastHandler",
+      "method": "HandleChangedComponents",
+      "source": "4_World/Classes/BunkerBroadcastHandler.c",
+      "reported_line": 507,
+      "source_method_body_found": true,
+      "method_body_sha256": "a310c63037951ce0241dfb8570fcabfa29624a9257a4c384e5efd9a85bbba9e8",
+      "method_source_span": [
+        500,
+        545
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 2,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/BunkerBroadcastHandler.c",
+          "line": 333,
+          "text": "HandleChangedComponents();"
+        },
+        {
+          "file": "4_World/Classes/RainProcurementHandler.c",
+          "line": 70,
+          "text": "HandleChangedComponents();"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check allocation lifetime/loop count; avoid pooling unless allocation profile proves it and ownership is safe.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R006-14f3eb",
+      "band": "P1",
+      "rule_id": "FLX-R006",
+      "class": "Environment",
+      "method": "BodyPartHeatProperties",
+      "source": "4_World/Classes/Environment/Environment.c",
+      "reported_line": 2165,
+      "source_method_body_found": true,
+      "method_body_sha256": "a20c2cf7465524296763e6401e5aafa06f2eb8e00e8473e78c5445ed75b51f29",
+      "method_source_span": [
+        1676,
+        1735
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 11,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1274,
+          "text": "BodyPartHeatProperties(InventorySlots.HEADGEAR, GameConstants.ENVIRO_HEATCOMFORT_HEADGEAR_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1276,
+          "text": "BodyPartHeatProperties(InventorySlots.MASK, GameConstants.ENVIRO_HEATCOMFORT_MASK_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1278,
+          "text": "BodyPartHeatProperties(InventorySlots.VEST, GameConstants.ENVIRO_HEATCOMFORT_VEST_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1280,
+          "text": "BodyPartHeatProperties(InventorySlots.BODY, GameConstants.ENVIRO_HEATCOMFORT_BODY_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1282,
+          "text": "BodyPartHeatProperties(InventorySlots.BACK, GameConstants.ENVIRO_HEATCOMFORT_BACK_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1284,
+          "text": "BodyPartHeatProperties(InventorySlots.GLOVES, GameConstants.ENVIRO_HEATCOMFORT_GLOVES_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1286,
+          "text": "BodyPartHeatProperties(InventorySlots.LEGS, GameConstants.ENVIRO_HEATCOMFORT_LEGS_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1288,
+          "text": "BodyPartHeatProperties(InventorySlots.FEET, GameConstants.ENVIRO_HEATCOMFORT_FEET_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1290,
+          "text": "BodyPartHeatProperties(InventorySlots.HIPS, GameConstants.ENVIRO_HEATCOMFORT_HIPS_WEIGHT, hcBodyPart, hBodyPart);"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 1686,
+          "text": "LogItemHeat(string.Format(\"BodyPartHeatProperties (%1)\", EnumTools.EnumToString(InventorySlots, pBodyPartId)));"
+        },
+        {
+          "file": "4_World/Classes/Environment/Environment.c",
+          "line": 2132,
+          "text": "LogItemHeat(string.Format(\"BodyPartHeatProperties (%1)\", EnumTools.EnumToString(InventorySlots, pBodyPartIds[0])));"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check allocation lifetime/loop count; avoid pooling unless allocation profile proves it and ownership is safe.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R006-4769e3",
+      "band": "P1",
+      "rule_id": "FLX-R006",
+      "class": "Liquid",
+      "method": "GetLiquidConfigProperty",
+      "source": "4_World/Static/Liquid.c",
+      "reported_line": 299,
+      "source_method_body_found": true,
+      "method_body_sha256": "e66871dd7ffca4cfc7246a61b640033e8c1a1961848351f5ca697b0ed98ff855",
+      "method_source_span": [
+        286,
+        317
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 9,
+      "static_references_sample": [
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 340,
+          "text": "profile.m_Energy = Liquid.GetLiquidConfigProperty(liquid_type, \"energy\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 341,
+          "text": "profile.m_NutritionalIndex = Liquid.GetLiquidConfigProperty(liquid_type, \"nutritionalIndex\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 342,
+          "text": "profile.m_FullnessIndex = Liquid.GetLiquidConfigProperty(liquid_type, \"fullnessIndex\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 343,
+          "text": "profile.m_WaterContent = Liquid.GetLiquidConfigProperty(liquid_type, \"water\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 344,
+          "text": "profile.m_Toxicity = Liquid.GetLiquidConfigProperty(liquid_type, \"toxicity\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 345,
+          "text": "profile.m_Agents = Liquid.GetLiquidConfigProperty(liquid_type, \"agents\", true).ToInt();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 346,
+          "text": "profile.m_Digestibility = Liquid.GetLiquidConfigProperty(liquid_type, \"digestibility\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 347,
+          "text": "profile.m_AgentsPerDigest = Liquid.GetLiquidConfigProperty(liquid_type, \"agentsPerDigest\", true).ToFloat();"
+        },
+        {
+          "file": "4_World/Static/Liquid.c",
+          "line": 423,
+          "text": "return Liquid.GetLiquidConfigProperty(liquid_type, \"name\");"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check allocation lifetime/loop count; avoid pooling unless allocation profile proves it and ownership is safe.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R025-3bb441",
+      "band": "P1",
+      "rule_id": "FLX-R025",
+      "class": "ScriptConsoleCameraTab",
+      "method": "Update",
+      "source": "5_Mission/GUI/ScriptConsoleCameraTab.c",
+      "reported_line": 521,
+      "source_method_body_found": true,
+      "method_body_sha256": "6dae455dfc73262c24a0bca160640b49160d07b73d7835a9af89f802e684ec6b",
+      "method_source_span": [
+        481,
+        548
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 358,
+      "static_references_sample": [
+        {
+          "file": "2_GameLib/components/gameLibComponents.c",
+          "line": 263,
+          "text": "proto native SoundHandle Update();"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 1904,
+          "text": "loginQueue.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3041,
+          "text": "m_LoginTimeScreen.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3051,
+          "text": "NotificationSystem.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3054,
+          "text": "m_Notifications.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3124,
+          "text": "hud.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 65,
+          "text": "detail.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 66,
+          "text": "bottom_spacer.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 67,
+          "text": "notification.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 137,
+          "text": "m_VoiceContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 138,
+          "text": "m_NotificationContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 139,
+          "text": "m_Spacer.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 26,
+          "text": "m_root.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 27,
+          "text": "Content.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 50,
+          "text": "m_root.Update();"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Profile the active UI path; consider per-instance reference reuse or state-change gating only if measured, preserving UI behavior.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R025-7f39ad",
+      "band": "P1",
+      "rule_id": "FLX-R025",
+      "class": "ScriptConsoleWeatherTab",
+      "method": "Update",
+      "source": "5_Mission/GUI/ScriptConsoleWeatherTab.c",
+      "reported_line": 1476,
+      "source_method_body_found": true,
+      "method_body_sha256": "c8cb05267f5f71db3c9318eb225ef10b6c6abfbb7a98bc9ebe6f6655a65d22d5",
+      "method_source_span": [
+        1467,
+        1503
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 358,
+      "static_references_sample": [
+        {
+          "file": "2_GameLib/components/gameLibComponents.c",
+          "line": 263,
+          "text": "proto native SoundHandle Update();"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 1904,
+          "text": "loginQueue.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3041,
+          "text": "m_LoginTimeScreen.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3051,
+          "text": "NotificationSystem.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3054,
+          "text": "m_Notifications.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3124,
+          "text": "hud.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 65,
+          "text": "detail.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 66,
+          "text": "bottom_spacer.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 67,
+          "text": "notification.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 137,
+          "text": "m_VoiceContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 138,
+          "text": "m_NotificationContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 139,
+          "text": "m_Spacer.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 26,
+          "text": "m_root.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 27,
+          "text": "Content.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 50,
+          "text": "m_root.Update();"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Profile the active UI path; consider per-instance reference reuse or state-change gating only if measured, preserving UI behavior.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R003-5b9e87",
+      "band": "P1",
+      "rule_id": "FLX-R003",
+      "class": "PluginLifespan",
+      "method": "LoadFromCfg",
+      "source": "4_World/Plugins/PluginBase/PluginLifespan.c",
+      "reported_line": 104,
+      "source_method_body_found": true,
+      "method_body_sha256": "f78327ea15e09ab5e06a5d1a78d1af25df4252b71f292d9b7247757298d98609",
+      "method_source_span": [
+        56,
+        193
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 2,
+      "static_references_sample": [
+        {
+          "file": "4_World/Plugins/PluginBase/PluginHorticulture.c",
+          "line": 9,
+          "text": "LoadFromCfg();"
+        },
+        {
+          "file": "4_World/Plugins/PluginBase/PluginLifespan.c",
+          "line": 47,
+          "text": "LoadFromCfg();"
+        }
+      ],
+      "static_frequency_classification": "ANALYZER_COLD_PATH; verify lifecycle before considering runtime optimization",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check whether lookup inputs are invariant at that call site; hoist/cache only if so, with exact invalidation and measured repeat cost.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-5aa28d",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "UndergroundHandlerClient",
+      "method": "CalculateBreadCrumbs",
+      "source": "4_World/Classes/UndergroundHandlerClient.c",
+      "reported_line": 190,
+      "source_method_body_found": true,
+      "method_body_sha256": "c643871768f405afd5d5d8d9161701873a136f8fcfb862300d9b9f9a0ea32027",
+      "method_source_span": [
+        96,
+        199
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/UndergroundHandlerClient.c",
+          "line": 92,
+          "text": "CalculateBreadCrumbs();"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-7d201b",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "DayZPlayerImplement",
+      "method": "EvaluateDamageHit",
+      "source": "4_World/Entities/DayZPlayerImplement.c",
+      "reported_line": 1370,
+      "source_method_body_found": true,
+      "method_body_sha256": "e31e59a88a8b93bc142f5d2df6ee6f2b8e62f493b8604bf3fbc16090aa28cef6",
+      "method_source_span": [
+        1349,
+        1407
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "4_World/Entities/ManBase/PlayerBase.c",
+          "line": 3213,
+          "text": "EvaluateDamageHit(pCurrentCommandID);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-6d1d13",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "PluginRemotePlayerDebugClient",
+      "method": "UpdateWidgetsStats",
+      "source": "4_World/Plugins/PluginBase/PluginDeveloper/PluginRemotePlayerDebugClient.c",
+      "reported_line": 62,
+      "source_method_body_found": true,
+      "method_body_sha256": "65db474298eb2ee377f11831b4c4abd4a890d8ace700741aa2d749ba9fc7d067",
+      "method_source_span": [
+        56,
+        93
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "4_World/Plugins/PluginBase/PluginDeveloper/PluginRemotePlayerDebugClient.c",
+          "line": 31,
+          "text": "if ( m_DebugType !=0 ) UpdateWidgetsStats();"
+        }
+      ],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-dbd017",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "PluginRemotePlayerDebugClient",
+      "method": "MergeDamage",
+      "source": "4_World/Plugins/PluginBase/PluginDeveloper/PluginRemotePlayerDebugClient.c",
+      "reported_line": 172,
+      "source_method_body_found": true,
+      "method_body_sha256": "a1843cfd5a0796b79fe0c1a23480944f78a6e4e6b3b25c8edfdb2a006fcee7ec",
+      "method_source_span": [
+        168,
+        196
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "4_World/Plugins/PluginBase/PluginDeveloper/PluginRemotePlayerDebugClient.c",
+          "line": 247,
+          "text": "if (player_damage.Count() > 0 ) MergeDamage(player_damage);"
+        }
+      ],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-b48dc7",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "PluginRemotePlayerDebugClient",
+      "method": "DebugDamage",
+      "source": "4_World/Plugins/PluginBase/PluginDeveloper/PluginRemotePlayerDebugClient.c",
+      "reported_line": 202,
+      "source_method_body_found": true,
+      "method_body_sha256": "4243e2e746fd8e0aeaaaca80c2800534114ca9c4b124ed68d10db9b3e26005fc",
+      "method_source_span": [
+        198,
+        224
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 0,
+      "static_references_sample": [],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-b68a67",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "PluginRemotePlayerDebugClient",
+      "method": "OnRPC",
+      "source": "4_World/Plugins/PluginBase/PluginDeveloper/PluginRemotePlayerDebugClient.c",
+      "reported_line": 239,
+      "source_method_body_found": true,
+      "method_body_sha256": "d9e39604ea7c61c4abab3c0fe8be873003771f1388ac2cab312ec42a557a9a50",
+      "method_source_span": [
+        226,
+        248
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 51,
+      "static_references_sample": [
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3144,
+          "text": "super.OnRPC(sender, target, rpc_type, ctx);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3152,
+          "text": "target.OnRPC(sender, rpc_type, ctx);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3162,
+          "text": "CfgGameplayHandler.OnRPC(null, ctx);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3167,
+          "text": "CfgBunkerBroadcastHandler.OnRPC(ctx);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3172,
+          "text": "UndergroundAreaLoader.OnRPC(ctx);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3177,
+          "text": "CfgPlayerRestrictedAreaHandler.OnRPC(ctx);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3477,
+          "text": "m_CameraToolsMenuServer.OnRPC(rpc_type, ctx);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3487,
+          "text": "m_CameraToolsMenuServer.OnRPC(rpc_type, ctx);"
+        },
+        {
+          "file": "3_Game/Entities/EntityAI.c",
+          "line": 3509,
+          "text": "super.OnRPC(sender, rpc_type, ctx);"
+        },
+        {
+          "file": "3_Game/Global/Game.c",
+          "line": 993,
+          "text": "super.OnRPC(rpc_type, ctx);"
+        },
+        {
+          "file": "4_World/Classes/BunkerBroadcastProxy.c",
+          "line": 37,
+          "text": "super.OnRPC(sender, rpc_type, ctx);"
+        },
+        {
+          "file": "4_World/Classes/BunkerBroadcastProxy.c",
+          "line": 39,
+          "text": "m_BunkerComponent.OnRPC(sender, rpc_type, ctx);"
+        },
+        {
+          "file": "4_World/Classes/PlayerStats/PlayerStatBase.c",
+          "line": 71,
+          "text": "super.OnRPC(ctx);"
+        },
+        {
+          "file": "4_World/Classes/PlayerStats/PlayerStats.c",
+          "line": 137,
+          "text": "GetPCO().OnRPC(ctx);"
+        },
+        {
+          "file": "4_World/Classes/PlayerStats/PlayerStatsPCO.c",
+          "line": 125,
+          "text": "playerStat.OnRPC(ctx);"
+        }
+      ],
+      "static_frequency_classification": "DEVELOPER_OR_DEBUG_UI; interactive/tool path, not normal gameplay per-frame work",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-6f30da",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "PluginSceneManager",
+      "method": "SelectAndFocusPlayerObject",
+      "source": "4_World/Plugins/PluginBase/PluginSceneManager.c",
+      "reported_line": 886,
+      "source_method_body_found": true,
+      "method_body_sha256": "f9e83420d1e27998b8dd19e13b583f1ca3883ffddb6767803e2d8c460d298637",
+      "method_source_span": [
+        881,
+        893
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 0,
+      "static_references_sample": [],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-e80c23",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "Inventory",
+      "method": "MoveAttachmentUp",
+      "source": "5_Mission/GUI/InventoryNew/Inventory.c",
+      "reported_line": 355,
+      "source_method_body_found": true,
+      "method_body_sha256": "ca52e4dad7aba3d808dc28b6783a53e0bde4ee9318ab4a7ded79ab4e41d3a183",
+      "method_source_span": [
+        342,
+        368
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/InventoryNew/Containers/ClosableContainer.c",
+          "line": 160,
+          "text": "Inventory.MoveAttachmentUp( slot );"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R002-841340",
+      "band": "P1",
+      "rule_id": "FLX-R002",
+      "class": "Inventory",
+      "method": "MoveAttachmentDown",
+      "source": "5_Mission/GUI/InventoryNew/Inventory.c",
+      "reported_line": 383,
+      "source_method_body_found": true,
+      "method_body_sha256": "b671bf57161f5a21166e02dd19ae13aaf20ba3135ac32ff0b3e0b4005ae520da",
+      "method_source_span": [
+        370,
+        396
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/InventoryNew/Containers/ClosableContainer.c",
+          "line": 175,
+          "text": "Inventory.MoveAttachmentDown( slot );"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Inspect caller and lifecycle; localize repeated access only if measurable and values cannot change mid-method.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R006-1a2f3b",
+      "band": "P1",
+      "rule_id": "FLX-R006",
+      "class": "ConstructionBase",
+      "method": "UpdateItemFallDebugCascade",
+      "source": "4_World/Classes/ConstructionBase.c",
+      "reported_line": 2089,
+      "source_method_body_found": true,
+      "method_body_sha256": "3fdfaccdb3e2d7dfc97807bb0223a59d969c97420ac2b75e7535e6180f10074c",
+      "method_source_span": [
+        2026,
+        2204
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "4_World/Classes/ConstructionBase.c",
+          "line": 1985,
+          "text": "UpdateItemFallDebugCascade(partName);"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check allocation lifetime/loop count; avoid pooling unless allocation profile proves it and ownership is safe.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R004-a8cea5",
+      "band": "P1",
+      "rule_id": "FLX-R004",
+      "class": "PluginUndergroundTriggerManager",
+      "method": "ExportData",
+      "source": "4_World/Plugins/PluginBase/PluginUndergroundTriggerManager.c",
+      "reported_line": 778,
+      "source_method_body_found": true,
+      "method_body_sha256": "2b630c1001e360b8041eda0b9832caa37a8e327d6fb875e5f7da444cd2441ef5",
+      "method_source_span": [
+        770,
+        831
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 1,
+      "static_references_sample": [
+        {
+          "file": "5_Mission/GUI/UndergroundTriggerEditorMenu.c",
+          "line": 289,
+          "text": "m_UndergroundTriggerManager.ExportData();"
+        }
+      ],
+      "static_frequency_classification": "EVENT_OR_LIFECYCLE_UNKNOWN; static location alone does not establish frequency",
+      "analyzer_frame_tag": false,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Check allocation lifetime/loop count; avoid pooling unless allocation profile proves it and ownership is safe.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R025-3039dd",
+      "band": "P1",
+      "rule_id": "FLX-R025",
+      "class": "RadialMenu",
+      "method": "Update",
+      "source": "3_Game/GUI/Effects/RadialMenu.c",
+      "reported_line": 526,
+      "source_method_body_found": true,
+      "method_body_sha256": "9d966cab11a4334931a68fe2fc4b7a0a3a6b4ac2f7ad9a6d621e3e05700c4662",
+      "method_source_span": [
+        518,
+        626
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 358,
+      "static_references_sample": [
+        {
+          "file": "2_GameLib/components/gameLibComponents.c",
+          "line": 263,
+          "text": "proto native SoundHandle Update();"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 1904,
+          "text": "loginQueue.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3041,
+          "text": "m_LoginTimeScreen.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3051,
+          "text": "NotificationSystem.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3054,
+          "text": "m_Notifications.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3124,
+          "text": "hud.Update(timeslice);"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 65,
+          "text": "detail.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 66,
+          "text": "bottom_spacer.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 67,
+          "text": "notification.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 137,
+          "text": "m_VoiceContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 138,
+          "text": "m_NotificationContent.Update();"
+        },
+        {
+          "file": "3_Game/Client/Notifications/NotificationUI.c",
+          "line": 139,
+          "text": "m_Spacer.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 26,
+          "text": "m_root.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 27,
+          "text": "Content.Update();"
+        },
+        {
+          "file": "3_Game/GUI/Containers/ScrollBarContainer.c",
+          "line": 50,
+          "text": "m_root.Update();"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Profile the active UI path; consider per-instance reference reuse or state-change gating only if measured, preserving UI behavior.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "id": "FLX-R025-d777b1",
+      "band": "P1",
+      "rule_id": "FLX-R025",
+      "class": "MissionGameplay",
+      "method": "OnUpdate",
+      "source": "5_Mission/mission/missionGameplay.c",
+      "reported_line": 296,
+      "source_method_body_found": true,
+      "method_body_sha256": "507c17abe68bcf57462931cb810cc947e77bfad7ee6e9aa7c7e2650b3b06c7d0",
+      "method_source_span": [
+        287,
+        740
+      ],
+      "static_method_reference_count_excluding_simple_declarations": 90,
+      "static_references_sample": [
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3013,
+          "text": "mission.OnUpdate(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3024,
+          "text": "SEffectManager.OnUpdate(timeslice);"
+        },
+        {
+          "file": "3_Game/DayZGame.c",
+          "line": 3037,
+          "text": "m_loading.OnUpdate(timeslice);"
+        },
+        {
+          "file": "3_Game/GUI/Spacers/HorizontalSpacer.c",
+          "line": 21,
+          "text": "gap.OnUpdate(c);"
+        },
+        {
+          "file": "3_Game/PPEManager/PPEManager.c",
+          "line": 295,
+          "text": "req.OnUpdate(timeslice);"
+        },
+        {
+          "file": "3_Game/PPEManager/PPEManager.c",
+          "line": 309,
+          "text": "mat_class.OnUpdate(timeslice,i);"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERContaminated.c",
+          "line": 30,
+          "text": "super.OnUpdate( delta );"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERDrowningEffect.c",
+          "line": 20,
+          "text": "super.OnUpdate(delta);"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERFlashbangEffects.c",
+          "line": 32,
+          "text": "super.OnUpdate(delta);"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERHMPGhosts.c",
+          "line": 62,
+          "text": "super.OnUpdate(delta);"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERSpooky.c",
+          "line": 30,
+          "text": "super.OnUpdate( delta );"
+        },
+        {
+          "file": "3_Game/PPEManager/Requesters/PPERUnconEffects.c",
+          "line": 51,
+          "text": "super.OnUpdate(delta);"
+        },
+        {
+          "file": "3_Game/Systems/FSMBase.c",
+          "line": 113,
+          "text": "* @brief\t\tif machine running, call OnUpdate() on current state"
+        },
+        {
+          "file": "3_Game/Systems/FSMBase.c",
+          "line": 118,
+          "text": "m_state.OnUpdate(dt);"
+        },
+        {
+          "file": "3_Game/Systems/HFSMBase.c",
+          "line": 157,
+          "text": "* @brief\tif machine running, call OnUpdate() on current state"
+        }
+      ],
+      "static_frequency_classification": "FRAME_CALLBACK_STATIC; only while owning UI/mission path is active",
+      "analyzer_frame_tag": true,
+      "runtime_frequency": "NOT_MEASURED",
+      "side_assessment": "3_Game/4_World is shared unless guarded by call site; 5_Mission UI/gameplay classes are client-side by class/path. No dedicated-server trace was run.",
+      "enforce_patchability": "NOT_PROVEN_FOR_THIS_METHOD; exact-source validation covers only the compiled addons.",
+      "false_positive_assessment": "UNRESOLVED_PER_METHOD; a heuristic finding is not evidence of a bottleneck.",
+      "frame_time_impact": "NOT_MEASURED",
+      "recommendation": "Profile the active UI path; consider per-instance reference reuse or state-change gating only if measured, preserving UI behavior.",
+      "risk_and_test": "Behavior/state/cache invalidation risk; test exact scenario with vanilla fallback A/B, logs, and a five-repeat regression run.",
+      "audit_status": "STATIC_METHOD_AND_REFERENCE_SCAN_ONLY",
+      "runtime_status": "NOT_RUN"
+    }
+  ]
+}

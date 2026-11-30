@@ -1,48 +1,126 @@
 {
   "date": "2026-11-30",
+  "target_game": "DayZ 1.30.164.423",
+  "steam_buildid": "27029119",
   "workdrive": "E:\\codex\\dayz-development\\project-drive",
   "p_drive": "P:",
-  "vanilla_scripts": "P:\\scripts",
-  "vanilla_file_count": 3056,
-  "venv_python": "3.11.9",
-  "pytest": "9.2.0",
-  "unit_tests": "40 passed",
+  "workdrive_scripts": {
+    "status": "AVAILABLE",
+    "c_files": 3056,
+    "p_drive_mount_status": "RESTORED_VIA_SUBST_AND_VERIFIED"
+  },
+  "installed_scripts_pbo": {
+    "path": "F:\\Steam\\steamapps\\common\\DayZ\\dta\\scripts.pbo",
+    "sha256": "EA75A8FFB69304F2EE15C0DD60094A93E033A516A08A26D1EAF4C7EA25D91C60",
+    "extracted_to": "build/vanilla-1.30.164423/scripts",
+    "c_files": 3059,
+    "match_status": "EXACT_PBO_EXTRACTION"
+  },
+  "workdrive_source_comparison": {
+    "code_token_differences": 94,
+    "comment_or_whitespace_only": 2,
+    "only_in_installed_pbo": 3
+  },
+  "python": {
+    "version": "3.11.9",
+    "pytest": "9.2.0",
+    "unit_tests": "44 passed"
+  },
+  "presentmon": {
+    "version": "2.6.0",
+    "path": "build/tools/PresentMon-2.6.0-x64.exe",
+    "sha256": "B2A706BC6AD475749E3B7E3409263AA1E6906D45BDCF993F6DBC0F660188F1AF",
+    "authenticode": "Valid; Intel Corporation",
+    "cli_help": "PASS"
+  },
+  "wpr": {
+    "available": true,
+    "status": "NOT_RECORDING"
+  },
   "addon_validation": [
     {
       "addon": "Flux_Core",
+      "source": "current worktree",
+      "vanilla_root": "exact installed scripts.pbo extraction",
       "status": "PASS",
-      "mode": "individual",
-      "basis": "P:\\scripts"
+      "exit_code": 0
     },
     {
       "addon": "Flux_UI",
-      "status": "PASS",
+      "source": "current worktree",
+      "vanilla_root": "exact installed scripts.pbo extraction",
       "external_scripts": "Flux_Core",
-      "basis": "P:\\scripts",
-      "mode": "individual"
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "addon": "Flux_Compatibility",
+      "source": "isolated last committed HEAD copy",
+      "vanilla_root": "exact installed scripts.pbo extraction",
+      "external_scripts": "Flux_Core",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "addon": "Flux_Effects",
+      "source": "isolated last committed HEAD copy",
+      "vanilla_root": "exact installed scripts.pbo extraction",
+      "external_scripts": "Flux_Core",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "addon": "Flux_Inventory",
+      "source": "isolated last committed HEAD copy",
+      "vanilla_root": "exact installed scripts.pbo extraction",
+      "external_scripts": "Flux_Core",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "addon": "Flux_Runtime",
+      "source": "isolated last committed HEAD copy",
+      "vanilla_root": "exact installed scripts.pbo extraction",
+      "external_scripts": "Flux_Core",
+      "status": "PASS",
+      "exit_code": 0
     }
   ],
-  "exact_game_source_check": {
-    "status": "FAIL",
-    "details": "Installed scripts.pbo contains 3059 .c files; 96 differ from P:\\scripts and 3 are missing from the WorkDrive tree."
-  },
+  "active_source_addons": [
+    "Flux_Core",
+    "Flux_UI"
+  ],
   "pbo_build": {
+    "path": "build/@Flux-Experimental/addons",
+    "status": "PASS",
     "artifacts": [
       {
-        "path": "build/@Flux/addons/Flux_Core.pbo",
-        "bytes": 4660
+        "path": "Flux_Core.pbo",
+        "bytes": 4987
       },
       {
-        "path": "build/@Flux/addons/Flux_UI.pbo",
-        "bytes": 10726
+        "path": "Flux_UI.pbo",
+        "bytes": 10848
       }
     ],
-    "status": "PASS"
+    "runtime_load": "NOT_RUN",
+    "unsigned": true,
+    "readme": "build/@Flux-Experimental/README.txt"
   },
-  "presentmon": "NOT_FOUND",
-  "dayzdiag_launch": "BLOCKED: managed dayz-mcp launcher unavailable in this session",
-  "retail_launch": "NOT_ATTEMPTED: test workflow requires user-managed retail launch",
+  "analyzer": {
+    "source": "exact installed scripts.pbo extraction",
+    "files": 3059,
+    "findings": 1562,
+    "P0": 14,
+    "P1": 43,
+    "P2": 169,
+    "P3": 1336,
+    "parse_warnings": 0
+  },
+  "dayzdiag_launch": "BLOCKED: managed DayZ MCP launcher is not available in this session; direct executable launch is outside the approved workflow",
+  "retail_launch": "NOT_RUN",
   "performance_baseline": "NOT_RUN",
   "metrics_captured": [],
-  "repeats_per_condition": 0
+  "repeats_per_condition": 0,
+  "six_addon_audit": "PARTIAL: six HEAD/current addons validator-checked; four deleted user worktree trees are not included in build; runtime and per-method profiler checks NOT_RUN"
 }

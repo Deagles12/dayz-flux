@@ -1,0 +1,26 @@
+# Renderer optimization research — DayZ script boundary
+
+Reviewed 2026-11-30. This is a transferability assessment of the named open-source projects, not a port plan. Source repositories are linked for traceability.
+
+| Project | Relevant source design | Transfer to DayZ 1.30 through Enforce Script |
+|---|---|---|
+| [Voxy](https://github.com/MCRcortex/voxy) | Alternate voxel/world renderer, chunk ingestion into LOD data, render pipeline, geometry sections/meshlets and visibility traversal. It owns Minecraft's renderer and world representation. | **No direct transfer.** DayZ scripts do not expose terrain chunk mesh buffers or a render-system replacement API in the verified script source. Its algorithms require engine render hooks/data access. Reducing render distance or hiding geometry is forbidden regardless. |
+| [Sodium](https://github.com/CaffeineMC/sodium) | Replaces the Minecraft renderer and reworks chunk/entity draw paths using Java loader mixins and OpenGL-level facilities. | **No direct transfer.** Enforce mods can override script classes, not replace the native renderer, draw submission, GPU buffers, or shader pipeline. Its rendering backend is tied to Minecraft's source and loader. |
+| [Lithium](https://github.com/CaffeineMC/lithium) | Collection of narrow behavior-preserving replacements in game logic; its config documents each optimization and compatibility boundary. It avoids work at a high-level API where vanilla semantics can be preserved. | **Algorithmic method only.** This is the closest useful model for DayZ: measure a script-visible repeated calculation and skip it only when input invariants and invalidation events are explicit. Do not transplant mixins or assume hidden engine state can be cached from script. |
+| [FerriteCore](https://github.com/malte0811/FerriteCore) | Reduces Java object/map/model memory by sharing/replacing internal representations; upstream summary records memory and CPU tradeoffs. | **No Enforce runtime implementation.** It depends on JVM object layout, loader transforms, and internal Minecraft model structures. DayZ mods cannot rewrite engine containers or share opaque native objects. Offline custom asset optimization may be possible, but it does not optimize vanilla assets and must preserve model behavior. |
+| [ImmediatelyFast](https://github.com/RaphiMC/ImmediatelyFast) | Buffers immediate-mode GUI/entity/particle/text work and batches uploads/draws; changes render scheduling and draw-call boundaries. | **No script-level equivalent confirmed.** DayZ Enforce exposes widget operations but no verified API for intercepting render buffers, draw calls, or GPU uploads. Batching would require a documented engine API or source-level renderer access, neither confirmed here. |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer) | Offline/runtime C/C++ algorithms for index/vertex-cache and fetch order, quantization, compression, simplification, meshlets and clustered LOD. | **Offline custom assets only, conditionally.** A content pipeline may optimize mod-owned source geometry before conversion to DayZ P3D if the target toolchain preserves format/material/LOD semantics. Enforce cannot call the C++ library or change shipped vanilla meshes. No asset was processed in this phase. |
+
+## Requested mechanisms
+
+- **Object visibility / frustum and occlusion culling:** renderer-owned; no public script query/control API confirmed in the exact script tree.
+- **Resolution LOD / proxy objects / material sections:** static model/config authoring can provide LODs and proxies for mod-owned models, but a script cannot select hidden native LODs or change renderer section submission based on current camera visibility. This phase did not alter any assets.
+- **Static geometry batching / HLOD / impostors:** these require model conversion and renderer integration. Only authoring a model with prebuilt LOD/proxy structure is potentially script-independent; no runtime global batching control is available through verified Enforce calls.
+- **Resource streaming:** engine manages native resource lifetime/streaming; no script-visible control path was verified.
+- **Client-side object management:** scripts can manage mod-owned entities they create, but deleting/suppressing vanilla world objects or tactical cues to reduce draw load would change visible content and is out of scope.
+
+## Conclusion
+
+No renderer optimization is implemented. The practical DayZ Flux surface remains script-visible work: avoid duplicate native queries, allocations, widget tree walks, and UI rebuilds only after exact caller/context review and benchmark evidence. For graphics workloads, investigate custom P3D asset preprocessing separately; it cannot establish a client-wide renderer speedup and must not remove gameplay-visible geometry.
+
+Sources: [Voxy render system](https://github.com/MCRcortex/voxy/blob/dev/src/main/java/me/cortex/voxy/client/core/VoxyRenderSystem.java), [Sodium](https://github.com/CaffeineMC/sodium), [Lithium mixin configuration](https://github.com/CaffeineMC/lithium/blob/develop/lithium-mixin-config.md), [FerriteCore memory summary](https://github.com/malte0811/FerriteCore/blob/26.1/summary.md), [ImmediatelyFast](https://github.com/RaphiMC/ImmediatelyFast), [meshoptimizer README](https://github.com/zeux/meshoptimizer).

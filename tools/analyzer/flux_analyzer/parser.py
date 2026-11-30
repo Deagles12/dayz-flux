@@ -21,7 +21,7 @@ MODIFIERS = frozenset(
 
 FRAME_METHOD_NAMES = frozenset(
     {"OnUpdate", "EOnFrame", "OnFrame", "OnTick", "Update", "Tick", "TickScheduler",
-     "UpdateHologram", "UpdateInterval", "OnRPC", "OnEvent"}
+     "UpdateHologram", "UpdateInterval"}
 )
 
 
