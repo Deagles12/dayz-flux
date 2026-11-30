@@ -54,7 +54,7 @@ per-candidate records in [`experiments/`](experiments/).
          │  reports/analysis/{findings.json, findings.csv, summary.json, index}
          ▼
   ┌──────────────┐   deterministic candidate IDs + priority bands
-  │  Registry    │   score = 100 × √(impact·freq / effort·risk)
+  │  Registry    │   score = 100 × √(raw / max_raw), 0..100
   └──────┬───────┘
          │  experiments/<ID>.json  (one record per candidate)
          ▼
@@ -106,7 +106,7 @@ Use `flux doctor` to check all of the above.
 
 # 2. Analyze the vanilla tree and rank candidates
 .\flux.cmd analyze --root P:\scripts --out reports/analysis
-.\flux.cmd candidates rank --top 25
+.\flux.cmd candidates rank --limit 25
 
 # 3. Inspect one candidate and open an experiment record
 .\flux.cmd candidates show FLX-R010-1bdc80
@@ -262,7 +262,7 @@ wins are not."*
 python tools/analyzer/run_analyzer.py --root P:\scripts --out reports/analysis
 
 # Compile gate
-python tools/cli/flux.py validate        # (or .\flux.cmd validate)
+python tools/cli/flux_cli/main.py validate   # (or .\flux.cmd validate)
 
 # Unit tests
 python -m pytest tests -q
