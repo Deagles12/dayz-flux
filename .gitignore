@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build artifacts
+build/
+*.pbo
+*.bisign
+*.bikey
+*.biprivatekey
+!src/**/keys/README.md
+
+# Benchmark raw data (large, machine-specific)
+benchmarks/results/raw/
+benchmarks/results/*.etl
+benchmarks/results/*.csv
+!benchmarks/results/README.md
+
+# Local tool outputs
+reports/analysis/latest/
+reports/**/*.tmp
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

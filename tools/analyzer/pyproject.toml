@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dayz-flux-analyzer"
+version = "0.1.0"
+description = "Static hot-path analysis for DayZ Enforce Script"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+flux-analyzer = "flux_analyzer.cli:main"
+
+[tool.setuptools]
+packages = ["flux_analyzer"]
