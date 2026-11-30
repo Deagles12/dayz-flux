@@ -1,0 +1,7 @@
+profiles/
+results/raw/
+results/*.csv
+results/*.etl
+results/*.json
+keys/*.biprivatekey
+keys/*.bikey
