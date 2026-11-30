@@ -1,0 +1,30 @@
+{
+  "schema": "flux.scenario/1",
+  "map": "chernarusplus",
+  "camera": {
+    "yaw": 0.0,
+    "pitch": -5.0
+  },
+  "capture_seconds": 120,
+  "warmup_seconds": 10,
+  "min_runs": 5,
+  "resolution": "1920x1080",
+  "notes": "Record exact graphics settings, mod list, and server build in the run manifest.",
+  "id": "02-dense-forest",
+  "name": "Dense forest",
+  "description": "High vegetation density near Berezino forest belt.",
+  "position": {
+    "x": 12000,
+    "z": 9000
+  },
+  "world_hour": 10,
+  "weather": "clear",
+  "focus": [
+    "fps",
+    "1%low"
+  ],
+  "hotspots": [
+    "vegetation",
+    "shadows"
+  ]
+}

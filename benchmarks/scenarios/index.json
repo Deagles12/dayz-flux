@@ -1,0 +1,19 @@
+{
+  "01-empty-field": "Empty field",
+  "02-dense-forest": "Dense forest",
+  "03-large-city": "Large city",
+  "04-chernogorsk": "Chernogorsk",
+  "05-industrial": "Industrial zone",
+  "06-player-base": "Large player base",
+  "07-many-items": "Many items on ground",
+  "08-full-inventory": "Overfull inventory",
+  "09-many-containers": "Many containers",
+  "10-vicinity": "Many vicinity items",
+  "11-rain": "Heavy rain",
+  "12-night": "Night",
+  "13-vehicle-drive": "Driving",
+  "14-zone-traversal": "Zone traversal",
+  "15-long-session": "Long session",
+  "16-many-effects": "Many client effects",
+  "17-modded-server": "Modded server"
+}

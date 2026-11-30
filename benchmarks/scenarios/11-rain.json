@@ -1,0 +1,30 @@
+{
+  "schema": "flux.scenario/1",
+  "map": "chernarusplus",
+  "camera": {
+    "yaw": 0.0,
+    "pitch": -5.0
+  },
+  "capture_seconds": 120,
+  "warmup_seconds": 10,
+  "min_runs": 5,
+  "resolution": "1920x1080",
+  "notes": "Record exact graphics settings, mod list, and server build in the run manifest.",
+  "id": "11-rain",
+  "name": "Heavy rain",
+  "description": "Storm weather; tests weather effect and material updates.",
+  "position": {
+    "x": 9000,
+    "z": 7000
+  },
+  "world_hour": 14,
+  "weather": "storm",
+  "focus": [
+    "fps",
+    "effects"
+  ],
+  "hotspots": [
+    "weather",
+    "effects"
+  ]
+}

@@ -208,7 +208,7 @@ def parse(path: str, rel_path: str, source: str, tokens: list[Token], directives
                 base=base,
                 return_type=ret,
                 modifiers=mods,
-                start_line=token.line,
+                start_line=header[0].line if header else token.line,
                 start_token=index,
                 parent=stack[-1],
             )

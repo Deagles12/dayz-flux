@@ -1,0 +1,29 @@
+{
+  "schema": "flux.scenario/1",
+  "map": "chernarusplus",
+  "camera": {
+    "yaw": 0.0,
+    "pitch": -5.0
+  },
+  "capture_seconds": 120,
+  "warmup_seconds": 10,
+  "min_runs": 5,
+  "resolution": "1920x1080",
+  "notes": "Record exact graphics settings, mod list, and server build in the run manifest.",
+  "id": "14-zone-traversal",
+  "name": "Zone traversal",
+  "description": "Walk/teleport between forest, town and coast to exercise streaming.",
+  "position": {
+    "x": 8000,
+    "z": 8000
+  },
+  "world_hour": 12,
+  "weather": "clear",
+  "focus": [
+    "stutter"
+  ],
+  "hotspots": [
+    "streaming",
+    "lod"
+  ]
+}

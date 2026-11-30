@@ -1,0 +1,32 @@
+{
+  "schema": "flux.scenario/1",
+  "map": "chernarusplus",
+  "camera": {
+    "yaw": 0.0,
+    "pitch": -5.0
+  },
+  "capture_seconds": 120,
+  "warmup_seconds": 10,
+  "min_runs": 5,
+  "resolution": "1920x1080",
+  "notes": "Record exact graphics settings, mod list, and server build in the run manifest.",
+  "id": "06-player-base",
+  "name": "Large player base",
+  "description": "Fully built base: walls, gates, crates, barrels, lights.",
+  "position": {
+    "x": 8000,
+    "z": 8000
+  },
+  "world_hour": 21,
+  "weather": "clear",
+  "focus": [
+    "fps",
+    "1%low",
+    "memory"
+  ],
+  "hotspots": [
+    "basebuilding",
+    "effects",
+    "inventory"
+  ]
+}

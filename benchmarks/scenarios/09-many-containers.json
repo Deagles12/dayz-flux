@@ -1,0 +1,30 @@
+{
+  "schema": "flux.scenario/1",
+  "map": "chernarusplus",
+  "camera": {
+    "yaw": 0.0,
+    "pitch": -5.0
+  },
+  "capture_seconds": 120,
+  "warmup_seconds": 10,
+  "min_runs": 5,
+  "resolution": "1920x1080",
+  "notes": "Record exact graphics settings, mod list, and server build in the run manifest.",
+  "id": "09-many-containers",
+  "name": "Many containers",
+  "description": "Nested cargo containers and attachments open simultaneously.",
+  "position": {
+    "x": 8000,
+    "z": 8000
+  },
+  "world_hour": 12,
+  "weather": "clear",
+  "focus": [
+    "inventory",
+    "ui"
+  ],
+  "hotspots": [
+    "containers",
+    "ui"
+  ]
+}

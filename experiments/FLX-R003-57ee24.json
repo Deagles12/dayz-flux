@@ -1,0 +1,78 @@
+{
+  "schema": "flux.experiment/1",
+  "id": "FLX-R003-57ee24",
+  "created_at": "2026-11-30T14:03:51Z",
+  "status": "RESEARCHING",
+  "runtime_status": "NOT_RUN",
+  "candidate": {
+    "id": "FLX-R003-57ee24",
+    "rule_id": "FLX-R003",
+    "rule": "Config lookup inside a loop",
+    "category": "runtime",
+    "severity": "critical",
+    "confidence": "heuristic",
+    "module": "4_world",
+    "side": "shared",
+    "file": "4_world/classes/useractionscomponent/actions/continuous/actionskinning.c",
+    "line": 272,
+    "class": "ActionSkinning",
+    "method": "SpawnItems",
+    "count": 7,
+    "in_loop": true,
+    "in_frame": false,
+    "cold_path": false,
+    "impact": 8,
+    "effort": 1,
+    "risk": 1,
+    "score": 100.0,
+    "band": "P0",
+    "description": "ConfigGet* performs a config-tree traversal and string compare per call. Inside a loop this is a classic hot spot.",
+    "current_code": "g_Game.ConfigGetChildName(cfgAnimalClassPath, i1, cfgSkinningOrganClass); // out cfgSkinningOrganClass",
+    "suggestion": "Resolve the value once outside the loop, or cache it by classname in FluxConfigCache.",
+    "runtime_check": "Measure EnProfiler time for the method; config reads should drop to one per call.",
+    "evidence": "vanilla source + block containment (heuristic)",
+    "status": "DISCOVERED",
+    "runtime_status": "NOT_RUN"
+  },
+  "hypothesis": "ActionSkinning.SpawnItems performs repeated ConfigGet* lookups inside a loop. Resolving the config subtree once per action would cut config traversals N-fold.",
+  "patch": {
+    "module": "Flux_Core",
+    "summary": "Proposed: route the reads through FluxConfigCache keyed by the action's config path, with invalidation on mission start. Not implemented because the function is event-driven (skinning), so the expected win is small and must be ranked against cleaner targets.",
+    "integration": "NOT_IMPLEMENTED — cache utility exists (FluxConfigCache); call site not patched.",
+    "files": []
+  },
+  "measurement_protocol": {
+    "scenarios": [
+      "04-chernogorsk",
+      "08-full-inventory",
+      "16-many-effects"
+    ],
+    "warmup_seconds": 10,
+    "capture_seconds": 120,
+    "runs_per_arm": 5,
+    "order": "ABBA",
+    "arms": {
+      "A": "vanilla",
+      "B": "vanilla + this module only"
+    },
+    "statistics": "bootstrap 95% CI + Mann-Whitney U; verdict only if CI excludes zero"
+  },
+  "measurements": {
+    "baseline": [],
+    "treatment": []
+  },
+  "evidence": {
+    "validator": {
+      "passed": false
+    },
+    "benchmark": null,
+    "note": "Validator PASS proves the script parses and resolves; it does not prove a speedup."
+  },
+  "risks": [
+    "Config values are assumed immutable during a mission; verify per path."
+  ],
+  "compatibility": [
+    "Low: local cache only, no signature change."
+  ],
+  "notes": ""
+}

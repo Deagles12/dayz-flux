@@ -1,0 +1,31 @@
+{
+  "schema": "flux.scenario/1",
+  "map": "chernarusplus",
+  "camera": {
+    "yaw": 0.0,
+    "pitch": -5.0
+  },
+  "capture_seconds": 120,
+  "warmup_seconds": 10,
+  "min_runs": 5,
+  "resolution": "1920x1080",
+  "notes": "Record exact graphics settings, mod list, and server build in the run manifest.",
+  "id": "03-large-city",
+  "name": "Large city",
+  "description": "Elektrozavodsk urban core with many buildings and loot.",
+  "position": {
+    "x": 10300,
+    "z": 2400
+  },
+  "world_hour": 15,
+  "weather": "clear",
+  "focus": [
+    "fps",
+    "1%low",
+    "stutter"
+  ],
+  "hotspots": [
+    "buildings",
+    "inventory"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "flux.scenario/1",
+  "map": "chernarusplus",
+  "camera": {
+    "yaw": 0.0,
+    "pitch": -5.0
+  },
+  "capture_seconds": 120,
+  "warmup_seconds": 10,
+  "min_runs": 5,
+  "resolution": "1920x1080",
+  "notes": "Record exact graphics settings, mod list, and server build in the run manifest.",
+  "id": "17-modded-server",
+  "name": "Modded server",
+  "description": "Representative mod set (D). Same route as scenario 04.",
+  "position": {
+    "x": 6600,
+    "z": 2600
+  },
+  "world_hour": 17,
+  "weather": "clear",
+  "focus": [
+    "fps",
+    "1%low",
+    "compat"
+  ],
+  "hotspots": [
+    "mods",
+    "inventory",
+    "ui"
+  ],
+  "mods": [
+    "@CF",
+    "@Expansion",
+    "@DabsFramework"
+  ]
+}
