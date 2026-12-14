@@ -20,6 +20,10 @@ interaction.
 
 ---
 
+## Release status
+
+Research preview. The analyzer and benchmark tooling are available for evaluation, but no in-game FPS improvement has been established. Do not deploy experimental modules on production servers or interpret static findings as measured bottlenecks. Reproduce results on your own licensed DayZ installation and review the third-party notice before redistributing any generated reports.
+
 ## Status at a glance
 
 | Area | State |
