@@ -32,3 +32,13 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Local credentials and runtime data
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+*.sqlite
+*.sqlite3
