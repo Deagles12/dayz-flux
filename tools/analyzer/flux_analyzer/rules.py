@@ -447,8 +447,9 @@ def detect_method(parsed: ParsedFile, method: MethodInfo) -> list[Finding]:
     frame = method.name in FRAME_NAMES
 
     # ---- Config lookups in loops (strongest static signal) -----------------
-    cfg_hits = [t.line for t in tokens
-                if t.text.startswith("ConfigGet") and t.text != "ConfigGetChildName"]
+    cfg_hits = [t.line for i, t in enumerate(tokens)
+                if t.text.startswith("ConfigGet") and t.text != "ConfigGetChildName"
+                and _is_call(tokens, i)]
     cfg_loop = [ln for ln in cfg_hits if _in_any_loop(method, ln)]
     if cfg_loop:
         findings.append(_mk(R_CONFIG_LOOP, parsed, method, cfg_loop[0], len(cfg_loop), True))
@@ -515,10 +516,8 @@ def detect_method(parsed: ParsedFile, method: MethodInfo) -> list[Finding]:
 
     # ---- Nested loops ------------------------------------------------------
     loops = list(method.block.descendants("loop"))
-    nested = [b for b in loops if any(
-        other is not b and other.start_line <= b.start_line <= other.end_line
-        for other in loops
-    )]
+    # Shared opening/closing lines do not imply block containment.
+    nested = [b for b in loops if b.nearest("loop") is not None]
     if nested:
         inner = min(nested, key=lambda b: b.start_line)
         findings.append(_mk(R_NESTED_LOOPS, parsed, method, inner.start_line, len(nested), True))

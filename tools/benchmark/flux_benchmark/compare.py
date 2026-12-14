@@ -3,18 +3,21 @@
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
 from .stats import compare_series, summarize_runs, abba_schedule
-from .frames_import import load_metrics  # re-exported helper
+from .frames_import import FrameMetrics, load_metrics  # re-exported helper
 
 
 METRICS = [
     ("avg_fps", "Average FPS", True),
     ("p1_low_fps", "1% low FPS", True),
     ("p01_low_fps", "0.1% low FPS", True),
+    ("p95_frametime_ms", "P95 frametime (ms)", False),
+    ("proc_working_set_peak_mb", "Peak process RAM (MiB, full session)", False),
     ("p99_frametime_ms", "P99 frametime (ms)", False),
     ("p999_frametime_ms", "P99.9 frametime (ms)", False),
     ("stutter_50_per_min", "Frames > 50 ms per minute", False),
@@ -58,12 +61,62 @@ class ComparisonReport:
         }
 
 
+def _read_run(path: str | Path, warmup: float) -> dict:
+    path = Path(path)
+    if path.suffix.lower() != ".json":
+        return _per_run(load_metrics(path, warmup).metrics)
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    try:
+        metrics = FrameMetrics(**data["frametimes"])
+        peak = data["system"]["summary"].get("proc_working_set_peak_mb")
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError(f"{path}: expected a profiler session with frames") from exc
+    if metrics.warmup_seconds_discarded != round(warmup, 3):
+        raise ValueError(f"{path}: session warmup differs from --warmup")
+    if (not all(type(v) in (float, int) and math.isfinite(v) and v >= 0
+                for v in metrics.to_dict().values()) or not metrics.frames or not metrics.duration_s):
+        raise ValueError(f"{path}: invalid session metrics")
+    row = _per_run(metrics)
+    if type(peak) in (float, int) and math.isfinite(peak) and peak > 0:
+        row["proc_working_set_peak_mb"] = peak
+    return row
+
+
+def compare_abba(directory: Path, cycles: int, warmup: float) -> ComparisonReport:
+    """Require complete numbered profiler captures, ordered by acquisition."""
+    if cycles < 1:
+        raise ValueError("at least one ABBA cycle required")
+    arms = {"A": [], "B": []}
+    for index, arm in enumerate(abba_schedule(cycles), 1):
+        path = directory / f"{index:02}-{arm}.json"
+        if not path.is_file():
+            raise ValueError(f"missing session {path}")
+        arms[arm].append(path)
+    return compare_csvs(arms["A"], arms["B"], warmup=warmup, strict=True)
+
+
 def compare_csvs(a_csvs: Sequence[str | Path], b_csvs: Sequence[str | Path],
                  label_a: str = "A (baseline)", label_b: str = "B (treatment)",
-                 warmup: float = 5.0) -> ComparisonReport:
+                 warmup: float = 5.0, *, strict: bool = False) -> ComparisonReport:
     warnings: list[str] = []
-    runs_a = [_per_run(load_metrics(p, warmup).metrics) for p in a_csvs]
-    runs_b = [_per_run(load_metrics(p, warmup).metrics) for p in b_csvs]
+    paths = [Path(p).resolve() for p in (*a_csvs, *b_csvs)]
+    if len(set(paths)) != len(paths):
+        raise ValueError("duplicate input: use independent captures")
+    if not math.isfinite(warmup) or warmup < 0:
+        raise ValueError("invalid warmup")
+    runs_a = [_read_run(p, warmup) for p in a_csvs]
+    runs_b = [_read_run(p, warmup) for p in b_csvs]
+    runs = runs_a + runs_b
+    if strict:
+        durations = [run["duration_s"] for run in runs]
+        if max(durations) > 1.05 * min(durations):
+            raise ValueError("session duration spread exceeds 5%")
+        if any("proc_working_set_peak_mb" not in run for run in runs):
+            raise ValueError("ABBA requires process RAM from every session")
+    if any("proc_working_set_peak_mb" not in run for run in runs):
+        warnings.append("Process RAM unavailable for one or more runs; omitted for both arms.")
+        for run in runs:
+            run.pop("proc_working_set_peak_mb", None)
 
     if len(runs_a) < 2 or len(runs_b) < 2:
         warnings.append(

@@ -540,7 +540,8 @@ def cmd_benchmark(args) -> int:
         return bench_main(argv)
 
     if args.action == "schedule":
-        for i, mode in enumerate(["A", "B", "B", "A"] * args.runs, 1):
+        from flux_benchmark.stats import abba_schedule
+        for i, mode in enumerate(abba_schedule(args.runs), 1):
             print(f"{i:2d}  {mode}")
         return EXIT_OK
 

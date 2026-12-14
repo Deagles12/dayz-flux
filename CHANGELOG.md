@@ -3,6 +3,15 @@
 All notable changes to DayZ Flux are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), SemVer.
 
+## [Unreleased]
+
+- Detect nested loops from block ancestry and require calls for ConfigGet findings.
+- Respect analyzer --no-docs for both generated registries.
+- Use PresentMon console timed capture flags and reject stale or failed captures.
+- Exclude nonfinite frame times, reject exhausted warmup and stop guessing arbitrary millisecond columns.
+- Compare numbered ABBA sessions with matched duration, P95/P99, FPS lows and process RAM.
+- Add Windows/Linux tool tests. No gameplay changes or measured DayZ speedup.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

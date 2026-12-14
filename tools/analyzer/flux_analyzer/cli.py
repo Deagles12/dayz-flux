@@ -130,8 +130,9 @@ def run(args: argparse.Namespace) -> int:
         docs_path.write_text(render_candidates_md(summary, rows, top=args.top), encoding="utf-8")
 
     engine_map = _repo_root() / "research" / "engine-map" / "vanilla-engine-map.md"
-    engine_map.parent.mkdir(parents=True, exist_ok=True)
-    engine_map.write_text(render_engine_map_md(summary, result.classes), encoding="utf-8")
+    if not args.no_docs:
+        engine_map.parent.mkdir(parents=True, exist_ok=True)
+        engine_map.write_text(render_engine_map_md(summary, result.classes), encoding="utf-8")
 
     if args.json:
         print(json.dumps(summary, indent=2, ensure_ascii=False))
@@ -141,7 +142,8 @@ def run(args: argparse.Namespace) -> int:
         print(f"output:  {out}")
         if docs_path is not None:
             print(f"docs:    {docs_path}")
-        print(f"map:     {engine_map}")
+        if not args.no_docs:
+            print(f"map:     {engine_map}")
         if summary["by_rule"]:
             print("\ntop rules by occurrence:")
             for r in summary["by_rule"][:10]:

@@ -164,3 +164,13 @@ def test_cold_methods_are_marked():
 def test_empty_method_yields_no_perf_finding():
     src = "class A { void Nothing() { } };"
     assert findings_for(src) == []
+
+
+def test_sibling_loops_and_config_variables_are_not_hot_calls():
+    src = """class A {
+        void Tick() {
+            for (int i=0; i<5; i++) { int ConfigGetCount = i; } while (false) { Foo(); }
+        }
+    };"""
+    assert not ({"FLX-R003", "FLX-R007"} & rules(src))
+    assert "FLX-R007" in rules(src.replace("} while (false) { Foo(); }", "while (false) { Foo(); } }"))

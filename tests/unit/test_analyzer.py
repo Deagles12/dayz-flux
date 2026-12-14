@@ -52,3 +52,11 @@ def test_side_inference():
     assert _infer_side("5_mission/mission/missiongameplay.c", "5_mission") == "client"
     assert _infer_side("5_mission/mission/missionserver.c", "5_mission") == "server"
     assert _infer_side("4_world/entities/itembase.c", "4_world") == "shared"
+
+
+def test_no_docs_does_not_replace_engine_map(tmp_path, monkeypatch):
+    from flux_analyzer import cli
+    monkeypatch.setattr(cli, "_repo_root", lambda: tmp_path)
+    (tmp_path / "fixture.c").write_text("class Sample { void Tick() {} };")
+    assert cli.run(cli.build_parser().parse_args(["--root", str(tmp_path), "--no-docs"])) == 0
+    assert not (tmp_path / "research").exists()

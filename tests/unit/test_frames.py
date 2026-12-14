@@ -58,10 +58,21 @@ def test_generic_frametime_csv(tmp_path: Path):
 
 def test_missing_frametime_column_raises(tmp_path: Path):
     p = tmp_path / "bad.csv"
-    p.write_text("foo,bar\n1,2\n", encoding="utf-8")
+    p.write_text("FrameID,GpuBusyMs\n1,2\n", encoding="utf-8")
     try:
         load_frametimes_csv(p)
     except ValueError as exc:
         assert "no frametime column" in str(exc)
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_exhausted_warmup_and_invalid_frames(tmp_path):
+    import pytest
+    path = tmp_path / "short.csv"
+    path.write_text("TimeInSeconds,MsBetweenPresents\n0,10\n1,nan\n2,11\n")
+    assert load_frametimes_csv(path)[0].frames == 2
+    with pytest.raises(ValueError, match="warmup"):
+        load_frametimes_csv(path, 4)
+    with pytest.raises(ValueError, match="warmup"):
+        compute_metrics([10] * 100, 3)

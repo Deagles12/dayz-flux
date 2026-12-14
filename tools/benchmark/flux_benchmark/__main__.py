@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from .compare import compare_csvs, manifest_template, render_markdown
+from .compare import compare_abba, compare_csvs, manifest_template, render_markdown
 from .frames_import import load_metrics
 from .stats import abba_schedule
 
@@ -28,15 +28,22 @@ def build_parser() -> argparse.ArgumentParser:
 
     cmp = sub.add_parser("compare", help="Compare A and B frame-time CSVs")
     cmp.add_argument("--a", nargs="+", required=True, type=Path,
-                     help="Baseline CSVs or directories")
+                     help="Baseline CSVs, profiler JSON files or CSV directories")
     cmp.add_argument("--b", nargs="+", required=True, type=Path,
-                     help="Treatment CSVs or directories")
+                     help="Treatment CSVs, profiler JSON files or CSV directories")
     cmp.add_argument("--label-a", default="A (baseline)")
     cmp.add_argument("--label-b", default="B (treatment)")
     cmp.add_argument("--scenario", default=None)
     cmp.add_argument("--warmup", type=float, default=5.0)
     cmp.add_argument("--out", type=Path)
     cmp.add_argument("--json", action="store_true")
+
+    abba = sub.add_parser("abba", help="Compare complete numbered profiler sessions")
+    abba.add_argument("directory", type=Path)
+    abba.add_argument("--cycles", type=int, default=3)
+    abba.add_argument("--warmup", type=float, default=5.0)
+    abba.add_argument("--scenario", required=True)
+    abba.add_argument("--json", action="store_true")
 
     sch = sub.add_parser("schedule", help="Print an ABBA run order")
     sch.add_argument("--runs", type=int, default=5)
@@ -97,6 +104,16 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{data.get('id', f.stem):<28} {data.get('name', '')}")
         return 0
 
+    if args.cmd == "abba":
+        try:
+            report = compare_abba(args.directory, args.cycles, args.warmup)
+        except (ValueError, OSError) as exc:
+            sys.stderr.write(f"error: {exc}\n")
+            return 2
+        print(json.dumps(report.to_dict(), indent=2) if args.json
+              else render_markdown(report, args.scenario))
+        return 0
+
     if args.cmd == "compare":
         a_csvs: list[Path] = []
         b_csvs: list[Path] = []
@@ -106,7 +123,11 @@ def main(argv: list[str] | None = None) -> int:
         if not a_csvs or not b_csvs:
             sys.stderr.write("error: no CSVs found for one of the arms\n")
             return 2
-        report = compare_csvs(a_csvs, b_csvs, args.label_a, args.label_b, args.warmup)
+        try:
+            report = compare_csvs(a_csvs, b_csvs, args.label_a, args.label_b, args.warmup)
+        except (ValueError, OSError) as exc:
+            sys.stderr.write(f"error: {exc}\n")
+            return 2
         md = render_markdown(report, args.scenario)
 
         if args.out:

@@ -1,5 +1,7 @@
 # DayZ Flux
 
+[Install the Python tools and run a controlled ABBA benchmark](INSTALL.md) | [Third-party notice](THIRD_PARTY.md)
+
 **A measurement-first optimization platform for the DayZ client — not a
 "magic FPS" mod.**
 

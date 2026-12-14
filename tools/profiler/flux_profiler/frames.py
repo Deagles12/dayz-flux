@@ -79,21 +79,24 @@ class FrameMetrics:
 
 def compute_metrics(frametimes_ms: list[float], warmup_seconds: float = 0.0,
                     time_axis_s: Optional[list[float]] = None) -> FrameMetrics:
+    if not math.isfinite(warmup_seconds) or warmup_seconds < 0:
+        raise ValueError("invalid warmup")
     if not frametimes_ms:
         raise ValueError("no frames to analyze")
 
     discarded = 0
     if warmup_seconds > 0 and time_axis_s is not None and len(time_axis_s) == len(frametimes_ms):
         keep = [i for i, t in enumerate(time_axis_s) if t >= warmup_seconds]
-        if keep:
-            discarded = keep[0]
-            frametimes_ms = [frametimes_ms[i] for i in keep]
+        if not keep:
+            raise ValueError("all frames were discarded by warmup")
+        discarded = keep[0]
+        frametimes_ms = [frametimes_ms[i] for i in keep]
     elif warmup_seconds > 0:
         # Fall back to a frame-count warmup using the median frame time.
         sorted_all = sorted(frametimes_ms)
         est_frame = percentile(sorted_all, 50) / 1000.0
         count = int(warmup_seconds / est_frame) if est_frame > 0 else 0
-        discarded = min(count, max(0, len(frametimes_ms) - 10))
+        discarded = min(count, len(frametimes_ms))
         frametimes_ms = frametimes_ms[discarded:]
 
     if not frametimes_ms:
@@ -133,7 +136,7 @@ def compute_metrics(frametimes_ms: list[float], warmup_seconds: float = 0.0,
 
 _FRAMETIME_COLUMNS = (
     "msbetweenpresents", "msbetweendisplaychange", "frametime_ms", "frametime",
-    "frame_time_ms", "ftime", "ms", "cpu_frame_time",
+    "frame_time_ms", "frametimems", "ftime", "ms", "cpu_frame_time",
 )
 _TIME_COLUMNS = ("timeinseconds", "time_seconds", "time", "timestamp")
 
@@ -164,12 +167,6 @@ def load_frametimes_csv(path: str | Path, warmup_seconds: float = 0.0) -> tuple[
         time_col = next((mapping[c] for c in _TIME_COLUMNS if c in mapping), None)
 
         if ft_col is None:
-            # Fall back to the first numeric column with "ms" in its name.
-            for norm, original in mapping.items():
-                if "ms" in norm or "frame" in norm:
-                    ft_col = original
-                    break
-        if ft_col is None:
             raise ValueError(
                 f"{path}: no frametime column found. Columns: {reader.fieldnames}. "
                 "Expected e.g. 'MsBetweenPresents' (PresentMon) or 'frametime_ms'."
@@ -177,6 +174,7 @@ def load_frametimes_csv(path: str | Path, warmup_seconds: float = 0.0) -> tuple[
 
         frametimes: list[float] = []
         times: list[float] = []
+        elapsed = 0.0
         first_time = None
         for row in reader:
             raw = (row.get(ft_col) or "").strip()
@@ -186,19 +184,22 @@ def load_frametimes_csv(path: str | Path, warmup_seconds: float = 0.0) -> tuple[
                 value = float(raw)
             except ValueError:
                 continue
-            if value <= 0 or value > 10_000:  # drop pauses/alt-tab spikes
+            if not math.isfinite(value) or value <= 0 or value > 10_000:  # drop pauses/alt-tab spikes
                 continue
             frametimes.append(value)
+            elapsed += value / 1000.0
             if time_col and row.get(time_col):
                 try:
                     t = float(row[time_col])
+                    if not math.isfinite(t):
+                        raise ValueError("invalid timestamp")
                     if first_time is None:
                         first_time = t
                     times.append(t - first_time)
                 except ValueError:
-                    times.append(sum(frametimes) / 1000.0)
+                    times.append(elapsed)
             else:
-                times.append(sum(frametimes) / 1000.0)
+                times.append(elapsed)
 
     metrics = compute_metrics(
         frametimes, warmup_seconds=warmup_seconds,
