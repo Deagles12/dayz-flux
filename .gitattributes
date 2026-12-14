@@ -1,0 +1,13 @@
+.github export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+AGENTS.md export-ignore
+FluxLab export-ignore
+benchmarks export-ignore
+docs export-ignore
+experiments export-ignore
+reports export-ignore
+research export-ignore
+scripts export-ignore
+src export-ignore
+tests export-ignore
